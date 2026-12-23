@@ -138,7 +138,7 @@ $('#xr').onclick=async()=>{
 /* App-data backup is separate from the title backup so the existing, widely
    compatible title-array JSON format remains unchanged. Never export auth,
    cloud-session or sync-account metadata. */
-const APP_DATA_KEYS=new Set([KEY+'.tags',KEY+'.trackers',KEY+'.trackerCur','manhwa.arena.v2',...['name','theme','mode','custom','cols','order','hide','match','showcase','anim','view','q','vis','layout','smart'].map(k=>'shelf.ui.'+k)]);
+const APP_DATA_KEYS=new Set([KEY+'.tags',KEY+'.trackers',KEY+'.trackerCur','manhwa.arena.v2',...['name','theme','mode','custom','cols','order','hide','match','showcase','anim','view','q','vis','layout','smart'].map(k=>'shelf.dev.ui.'+k)]);
 const appDataKey=k=>APP_DATA_KEYS.has(k);
 function makeAppDataBackup(storage=localStorage){
   const data={};
