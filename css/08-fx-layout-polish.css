@@ -1,0 +1,117 @@
+/* Manhwa shelf - Showcase effects, full-width layout, second UI pass */
+
+/* ---- fx_css ---- */
+/* ===== Showcase studio: compact swatches, paired tools, effect sliders, animation ===== */
+/* swatches: Base sits in the same row as the other four, with smaller boxes */
+#sc_sw{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#sc_sw button{flex:none;min-width:0;padding:6px 8px;border-radius:8px;gap:0}
+#sc_sw button span{font-size:9px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sc_sw button b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:480px){#sc_sw{gap:4px}#sc_sw button{padding:5px 6px}#sc_sw button b{font-size:9.5px}#sc_sw button span{font-size:8px}}
+/* pick-from-image and edit-roles share one row; whichever is opened takes the full width */
+.scpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.scpair>.scrg[open]{grid-column:1/-1}
+.scpair>.scrg>summary{padding:6px 10px;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scpair>.scrg{border-radius:9px}
+.scpair .ed-warn{margin-left:4px;padding:1px 7px;font-size:10px}
+@media(max-width:480px){.scpair .ed-warn{font-size:0;padding:0 7px}.scpair .ed-warn::before{content:"!";font-size:10px;font-weight:700}}
+/* effect sliders */
+.fxp{display:grid;gap:8px;padding:9px 12px 10px;border:1px solid var(--line);border-radius:10px;background:var(--well)}
+.fxh{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 12.5px var(--font,system-ui,sans-serif);color:var(--t1)}
+.fxa{display:flex;gap:6px}
+.fxa button{border:1px solid var(--line);background:transparent;color:var(--t2);border-radius:999px;padding:3px 10px;font:500 11.5px var(--font,system-ui,sans-serif);cursor:pointer}
+.fxa button[aria-pressed="true"]{color:var(--acc,#9fc1ff);border-color:currentColor}
+.fxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:560px){.fxg{grid-template-columns:1fr;gap:8px}}
+.fxr{display:grid;gap:3px;min-width:0}
+.fxr>span{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--t2)}
+.fxr i{font-style:normal}
+.fxr em{font-style:normal;color:var(--t1);font-variant-numeric:tabular-nums}
+.fxr input{width:100%;margin:0;accent-color:var(--acc,#9fc1ff)}
+.fxn{font-size:11px;color:var(--t3,var(--t2))}
+/* backdrop dim + intensity for the CSS effects (the live sky does both in its shader) */
+.sctb:not([data-live]){box-shadow:inset 0 0 0 100vmax rgba(0,0,0,var(--fx-dim,0))}
+.scbg.sctb:not([data-live]),#pgbg:not([data-live]){filter:var(--fx-filter,none)}
+html.pgm .scbg.sctb{box-shadow:none!important;filter:none!important}
+/* live sky canvas */
+/* Keep the CSS-rendered sky underneath the live canvas as an instant fallback. */
+.sctb[data-live]{isolation:isolate}
+.fxcv{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
+html:root #sc #sc_bg[data-live][data-gl].sctb[data-t],html:root #pgbg[data-live][data-gl].sctb[data-t]{animation:none!important}
+html.pgm .scbg .fxcv{display:none}
+/* animation: off = completely still, on = slow drift */
+@keyframes fxd1{from{background-position:25% 35%,0 0;background-size:130% 130%,auto}to{background-position:75% 65%,0 0;background-size:150% 150%,auto}}
+@keyframes fxw{from{transform:translate(-2.5%,1.5%) rotate(-1.2deg) scale(1.03)}to{transform:translate(2.5%,-1.5%) rotate(1.2deg) scale(1.08)}}
+@keyframes fxd2{from{background-position:20% 30%,80% 20%,70% 80%,10% 70%;background-size:130% 130%}to{background-position:55% 55%,45% 45%,40% 60%,40% 40%;background-size:155% 155%}}
+@keyframes fxd3{from{background-position:35% 40%;background-size:125% 125%}to{background-position:65% 60%;background-size:150% 150%}}
+html:not(.fx-anim) #sc #sc_bg.sctb,html:not(.fx-anim) #pgbg.sctb,html:not(.fx-anim) #sc #sc_mock.sctb{animation:none!important}
+html.fx-anim .sctb[data-t="1"]{background-size:130% 130%,auto;animation:fxd1 var(--fx-dur,38s) ease-in-out infinite alternate;animation-play-state:var(--fx-play,running)}
+html.fx-anim .sctb[data-t="2"]{background-size:130% 130%;animation:fxd2 var(--fx-dur,38s) ease-in-out infinite alternate;animation-play-state:var(--fx-play,running)}
+html.fx-anim .sctb[data-t="3"]{background-size:125% 125%;animation:fxd3 var(--fx-dur,38s) ease-in-out infinite alternate;animation-play-state:var(--fx-play,running)}
+html .sctb[data-live]>.wisp{display:none}
+html .sctb[data-live]{animation:none!important}
+html.fx-anim .sctb[data-t="1"]>.wisp{animation:fxw var(--fx-dur,33s) ease-in-out infinite alternate;animation-play-state:var(--fx-play,running)}
+html.fx-anim .sctb[data-t="4"]{animation-duration:var(--fx-dur,12s);animation-play-state:var(--fx-play,running)}
+@media(prefers-reduced-motion:reduce){html.fx-anim .sctb[data-t="4"],html.fx-anim #pgbg.sctb[data-t="4"]{animation:scaura var(--fx-dur,24s) ease-in-out infinite alternate!important;animation-play-state:var(--fx-play,running)!important}}
+/* top of the page: no dark bar or dark box behind the tabs and buttons */
+html:root body #nav{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:transparent!important;box-shadow:none!important}
+html:root body #nav #trk{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:transparent!important;box-shadow:none!important}
+
+/* ---- fullwidth_layout ---- */
+/* Full-width layout: use the whole screen like manga/manhwa sites (MangaDex, Webtoon, Comix) */
+:root{--fw-pad:clamp(14px,2.6vw,56px)}
+html main,
+html:not(.g1):not(.g2):not(.g3) main:has(>#lib:not([hidden])),
+html:not(.g1):not(.g2):not(.g3) main{
+  max-width:2400px!important;width:100%!important;margin-inline:auto!important;
+  padding-left:var(--fw-pad)!important;padding-right:var(--fw-pad)!important;box-sizing:border-box}
+html:not(.g1):not(.g2):not(.g3) #nav{
+  padding-left:var(--fw-pad)!important;padding-right:var(--fw-pad)!important}
+/* cover grid fills the row; covers grow gently with screen size */
+html #list:not(.rows){
+  grid-template-columns:repeat(auto-fill,minmax(clamp(132px,11.5vw,210px),1fr))!important;
+  gap:clamp(16px,1.8vw,28px) clamp(10px,1.2vw,20px)!important}
+/* list view: two columns on wide screens instead of one long stretched row */
+@media(min-width:1280px){
+  html #list.rows{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px 18px!important}
+}
+@media(min-width:2000px){
+  html #list.rows{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+/* showcase and stats stretch with the page */
+html #sc,html #sc_stage,html #ins{max-width:none!important;width:100%!important}
+@media(max-width:600px){:root{--fw-pad:12px}}
+
+/* ---- ui_pass_2 ---- */
+/* 1. Palette: icon only, no pressed highlight, paint dots arrive one by one when opened */
+#sc_studio[hidden]{display:none!important}
+#sc_studio{position:static!important;border:0!important;background:none!important;margin:0!important;width:auto!important}
+html:not(.g1):not(.g2):not(.g3) #sc #sc_studio>summary,html:not(.g1):not(.g2):not(.g3) #sc #sc_studio>summary:hover,html:not(.g1):not(.g2):not(.g3) #sc #sc_studio[open]>summary{
+  position:absolute;top:52px;left:10px;z-index:6;display:grid!important;place-items:center;width:34px;height:34px;min-height:0;padding:0!important;margin:0;list-style:none;
+  border-radius:10px!important;color:#f4f1f2!important;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:rgba(20,17,20,.55)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid color-mix(in srgb,var(--glass-tint,#ffc38c) 20%,transparent)!important;box-shadow:0 6px 18px rgba(0,0,0,.25)!important;transform:none!important}
+#sc_studio>summary::after{display:none!important}
+#sc_studio>summary::-webkit-details-marker{display:none}
+#sc_studio>summary:focus:not(:focus-visible){outline:none}
+.pal-ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pal-ic .pd{stroke:none;opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center}
+#sc_studio[open] .pal-ic .pd{animation:paldot .4s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*.22s)}
+@keyframes paldot{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#sc_studio[open] .pal-ic .pd{animation:none;opacity:1;transform:none}}
+/* 2. Sync: one circular arrow that travels a full turn */
+#sync_b .icon-sync{width:20px;height:20px}
+/* 3. Four stat tiles live on the Data page only */
+#lib #stats{display:none!important}
+#sv:empty{display:none}
+.find{flex-wrap:wrap;align-items:center}
+.find #sv{margin:0;flex:1 1 0;min-width:0}
+/* 4. Nothing here should push the covers down: panels float over the page instead */
+#sc{z-index:30!important}
+html:not(.g1):not(.g2):not(.g3) #sc .scsb,#sc .scsb{position:absolute;left:0;top:calc(100% + 8px);z-index:50;width:min(560px,100%);max-height:min(72vh,640px);overflow:auto;
+  background:rgba(16,13,16,.95)!important;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+#sc.mg .scsb{top:calc(100% + 84px)}
+#sc_order:not([hidden]){position:absolute;left:0;right:0;top:100%;z-index:40;margin:8px 0 0;padding:10px;background:rgba(16,13,16,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:12px}
+.find{position:relative}
+#more:not([hidden]){position:absolute;top:calc(100% + 6px);left:0;z-index:45;width:min(560px,100%);margin:0;padding:12px 14px;background:rgba(16,13,16,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+#bk:not([hidden]),#ud:not([hidden]){position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto;z-index:40;box-shadow:0 12px 30px rgba(0,0,0,.45)}

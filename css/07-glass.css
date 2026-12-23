@@ -1,0 +1,75 @@
+/* Manhwa shelf - Glass header controls and reference layout (default + themed) */
+
+/* ---- glass_hdr ---- */
+/* Glass header controls, matching the Atmospheric Library look */
+html #nav .um button:not(#um_me),html #nav .sch{
+  background:rgba(20,17,20,.62)!important;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid color-mix(in srgb,var(--glass-tint,#ffc38c) 20%,transparent)!important;
+  border-radius:999px!important;color:#f4f1f2!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06)!important;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease}
+html #nav .sch{border-radius:14px!important}
+html #nav .um button:not(#um_me):hover{background:rgba(34,29,34,.72)!important;border-color:var(--color-accent,#ff9d42)!important}
+html #nav .um button:not(#um_me):active{transform:scale(.97)}
+html #nav .um .ic1,html #nav #um_set{border-radius:50%!important}
+html #nav #um_me{border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 6px 18px rgba(0,0,0,.28)!important;transition:transform .2s ease}
+html #nav #um_me:hover{transform:scale(1.05)}
+html #nav #trk{background:rgba(18,15,18,.56)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid color-mix(in srgb,var(--glass-tint,#ffc38c) 18%,transparent)!important;border-radius:999px!important;padding:4px!important;gap:4px!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)!important}
+html #nav #trk button{border-radius:999px!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#d4d0d2!important;transition:background .2s ease,color .2s ease}
+html #nav #trk button:hover{color:#fff!important;background:rgba(255,255,255,.08)!important}
+html #nav #trk button[aria-pressed=true],html #nav #trk button.on,html #nav #trk button[aria-selected=true]{background:rgba(255,255,255,.15)!important;color:#fff!important}
+/* baked WebGL sky for the Sky template */
+@keyframes glpan{from{background-position:28% 50%}to{background-position:72% 50%}}
+html:not(.pgm) #sc[data-gl] .sctb[data-t="5"],#pgbg[data-gl][data-t="5"]{background-image:var(--sk-gl)!important;background-size:cover!important;background-repeat:no-repeat!important;background-blend-mode:normal!important;animation:glpan 140s ease-in-out infinite alternate!important}
+@media (prefers-reduced-motion:reduce){#sc[data-gl] .sctb[data-t="5"],#pgbg[data-gl][data-t="5"]{animation:none!important}}
+
+/* ---- glass_all ---- */
+/* Reference layout + glass controls, default and themed */
+html:not(.g1):not(.g2):not(.g3) #nav{position:relative!important;height:auto!important;flex-wrap:wrap!important;align-items:center!important;gap:12px 8px!important;padding:12px max(12px,calc((100% - 900px)/2 + 8px)) 12px!important}
+html:not(.g1):not(.g2):not(.g3) #nav .wm{display:none!important}
+html:not(.g1):not(.g2):not(.g3) #nav #trk{order:1!important;margin:0!important;max-width:none!important;flex:0 1 auto!important}
+html:not(.g1):not(.g2):not(.g3) #nav .um{order:2!important;margin:0 0 0 auto!important}
+html:not(.g1):not(.g2):not(.g3) #nav .sch{order:3!important;flex:1 1 100%!important;width:100%!important;max-width:none!important;margin:0!important;height:44px!important;padding:0 12px!important;gap:10px!important;border-radius:14px!important}
+html:not(.g1):not(.g2):not(.g3) #nav .sch svg{width:16px;height:16px;flex:none;color:var(--t3,#9aa0aa)}
+html:not(.g1):not(.g2):not(.g3) #nav #q{font-size:14px!important}
+html:not(.g1):not(.g2):not(.g3) main:has(>#lib:not([hidden])){max-width:924px;margin-inline:auto}
+html:not(.g1):not(.g2):not(.g3) #nav .um>.main{height:36px!important;padding:0 14px!important;border-radius:999px!important;font-size:13px!important}
+html:not(.g1):not(.g2):not(.g3) #nav .um>.main.ic1,html:not(.g1):not(.g2):not(.g3) #nav #um_set,html:not(.g1):not(.g2):not(.g3) #nav #um_me{width:36px!important;height:36px!important;border-radius:50%!important;padding:0!important}
+
+html:not(.g1):not(.g2):not(.g3) #nav #sync_b svg{width:18px!important;height:18px!important;flex:none}
+/* stat cards */
+html:not(.g1):not(.g2):not(.g3) .nums>div{background:rgba(18,15,18,.56)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid color-mix(in srgb,var(--glass-tint,#ffc38c) 16%,transparent)!important;border-radius:16px!important;padding:16px!important;box-shadow:0 10px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.06)!important}
+html:not(.g1):not(.g2):not(.g3) .nums b{font-size:24px!important;font-weight:600!important;color:#fff!important}
+
+/* glass pills / rounded buttons */
+html:not(.g1):not(.g2):not(.g3) #sv button,html:not(.g1):not(.g2):not(.g3) #sc .sct button,html:not(.g1):not(.g2):not(.g3) #sc_studio>summary,html:not(.g1):not(.g2):not(.g3) #fb{
+  background:rgba(20,17,20,.62)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid color-mix(in srgb,var(--glass-tint,#ffc38c) 20%,transparent)!important;color:#f4f1f2!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06)!important;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+html:not(.g1):not(.g2):not(.g3) #sv button:hover,html:not(.g1):not(.g2):not(.g3) #sc .sct button:hover,html:not(.g1):not(.g2):not(.g3) #sc_studio>summary:hover,html:not(.g1):not(.g2):not(.g3) #fb:hover{background:rgba(34,29,34,.72)!important;border-color:var(--glass-tint,#ff9d42)!important}
+html:not(.g1):not(.g2):not(.g3) #sv button{border-radius:999px!important;padding:8px 16px!important;font-size:13px!important}
+html:not(.g1):not(.g2):not(.g3) #sc .sct button,html:not(.g1):not(.g2):not(.g3) #fb{border-radius:10px!important}
+html:not(.g1):not(.g2):not(.g3) #sc_add{width:32px!important;height:32px!important;padding:0!important}
+html:not(.g1):not(.g2):not(.g3) #sc_man{height:32px!important;padding:0 12px!important}
+html:not(.g1):not(.g2):not(.g3) #sc_studio>summary{display:inline-flex!important;align-items:center;gap:8px;border-radius:12px!important;padding:9px 16px!important;list-style:none;cursor:pointer;font-size:13px!important}
+html:not(.g1):not(.g2):not(.g3) #sc_studio>summary::-webkit-details-marker{display:none}
+html:not(.g1):not(.g2):not(.g3) .scsb{background:rgba(16,13,16,.72)!important;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid color-mix(in srgb,var(--glass-tint,#ffc38c) 18%,transparent)!important;border-radius:16px!important}
+
+/* segmented glass groups */
+html:not(.g1):not(.g2):not(.g3) .seg,html:not(.g1):not(.g2):not(.g3) #tabs,html:not(.g1):not(.g2):not(.g3) #sorts,html:not(.g1):not(.g2):not(.g3) #views,html:not(.g1):not(.g2):not(.g3) #io,html:not(.g1):not(.g2):not(.g3) .sctabs{
+  background:rgba(18,15,18,.56)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid color-mix(in srgb,var(--glass-tint,#ffc38c) 18%,transparent)!important;border-radius:12px!important;padding:4px!important;gap:4px!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.06)!important}
+html:not(.g1):not(.g2):not(.g3) .seg button,html:not(.g1):not(.g2):not(.g3) .sctabs button{background:transparent!important;border:0!important;border-radius:8px!important;box-shadow:none!important;color:#d4d0d2!important;transition:background .2s ease,color .2s ease}
+html:not(.g1):not(.g2):not(.g3) .seg button:hover,html:not(.g1):not(.g2):not(.g3) .sctabs button:hover{color:#fff!important;background:rgba(255,255,255,.07)!important}
+html:not(.g1):not(.g2):not(.g3) .seg button[aria-pressed=true],html:not(.g1):not(.g2):not(.g3) #tabs button[aria-pressed=true]:not(.rt),html:not(.g1):not(.g2):not(.g3) .sctabs button[aria-pressed=true]{background:rgba(255,255,255,.15)!important;color:#fff!important;box-shadow:none!important;border:0!important}
+/* filled + button */
+html:not(.g1):not(.g2):not(.g3) #add{background:rgba(255,255,255,.85)!important;border-color:transparent!important;color:#17151a!important;border-radius:10px!important;width:32px!important;height:32px!important;padding:0!important;font-weight:600}
+html:not(.g1):not(.g2):not(.g3) #add:hover{background:#fff!important}
+/* carousel arrows */
+.scarr{position:absolute;top:50%;transform:translateY(-50%);z-index:12;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.5);color:#fff;font-size:18px;line-height:1;padding:0 0 2px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s ease}
+.scarr:hover{background:rgba(0,0,0,.75)}
+.scarr.l{left:10px}.scarr.r{right:10px}

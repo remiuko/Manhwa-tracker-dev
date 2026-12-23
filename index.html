@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Manhwa shelf</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://graphql.anilist.co">
+<meta name="claude:search" content="A personal manhwa reading tracker. Add cover art, import a Comix export, record status, category scores and notes, search and sort titles, and export backups. A dark grid of cover art with colour-coded ratings.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F131A">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="IMG_0708.png">
+<link rel="icon" type="image/png" href="IMG_0708.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Shelf">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/01-base.css">
+<link rel="stylesheet" href="css/02-design-system.css">
+<link rel="stylesheet" href="css/03-arena-visibility-titlepage.css">
+</head><body>
+<!-- later layers: must come after any <style> that scripts add to <head> -->
+<link rel="stylesheet" href="css/04-settings-nav.css">
+<link rel="stylesheet" href="css/05-dialogs-anilist-auth.css">
+<link rel="stylesheet" href="css/06-studio-trackers.css">
+<link rel="stylesheet" href="css/07-glass.css">
+<link rel="stylesheet" href="css/08-fx-layout-polish.css">
+<link rel="stylesheet" href="css/09-windows.css">
+<link rel="stylesheet" href="css/10-notion-editor.css">
+<link rel="stylesheet" href="css/11-ui-fixes.css">
+<nav
+    id="nav" aria-label="Main"><a
+    class="wm" href="#">Shelf</a><label
+    class="sch"><span
+    aria-hidden="true">⌕</span><input
+    id="q" type="search" placeholder="Search titles" aria-label="Search" autocomplete="off"><kbd>/</kbd></label><div
+    class="nl"><button
+    data-nav="lib" class="on">Library</button><button
+    data-nav="an">Analytics</button><button
+    data-nav="trends">Trends</button><button
+    data-nav="profile">Profile</button></div></nav><main><div
+    id="lib"><section
+    id="sc" class="scw" aria-label="Showcase"><div
+    class="sct"><span
+    class="ml">Showcase</span><span
+    class="scc" id="scc"></span><p
+    id="sc_hint">Add banners, panels or wallpapers to browse here.</p><span
+    class="sp"></span><span
+    id="sc_mt" hidden><button
+    data-sm="del" class="scbin" aria-label="Remove image" title="Remove image"><svg
+    class="ic" viewBox="0 0 24 24" aria-hidden="true"><path
+    d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span><button
+    id="sc_man" hidden><svg
+    class="ic" viewBox="0 0 24 24" aria-hidden="true"><path
+    d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle
+    cx="15" cy="7" r="2"/><circle
+    cx="9" cy="17" r="2"/></svg> Manage</button><button
+    id="sc_add" aria-label="Add images" title="Add images">+</button><input
+    type="file" id="sc_f" accept="image/*" multiple hidden></div><div
+    class="scs" id="sc_stage" tabindex="0" hidden><div
+    class="scbg sctb" id="sc_bg" data-t="3"></div><div
+    class="sctr showcase-track" id="sc_track"></div><div
+    class="scpill" id="sc_pill" aria-hidden="true"></div></div><div
+    class="scor" id="sc_order" aria-label="Drag to reorder showcase images" title="Drag to reorder" hidden></div><details
+    class="scst" id="sc_studio" hidden><summary
+    aria-label="Palette and backgrounds" title="Palette and backgrounds"><svg
+    class="pal-ic" viewBox="0 0 24 24" aria-hidden="true"><path
+    d="M12 3a9 9 0 100 18c1.5 0 2.2-1 1.7-2.2-.5-1.3.3-2.5 1.7-2.5H17a4 4 0 004-4c0-5-4-9.3-9-9.3z"/><circle
+    class="pd" style="--i:0;fill:#ef4444" cx="7.7" cy="12.2" r="1.6"/><circle
+    class="pd" style="--i:1;fill:#facc15" cx="9.7" cy="7.8" r="1.6"/><circle
+    class="pd" style="--i:2;fill:#22c55e" cx="14.3" cy="7.3" r="1.6"/><circle
+    class="pd" style="--i:3;fill:#3b82f6" cx="16.9" cy="11" r="1.6"/></svg></summary><div
+    class="scsb"><div
+    class="sctabs" id="sc_tabs"><button
+    data-tp="1">Gradient</button><button
+    data-tp="2">Silk</button><button
+    data-tp="3">Light rays</button><button
+    data-tp="4">Spotlight</button><button
+    data-tp="5">Sky</button></div><div
+    class="scsw" id="sc_sw"></div><div
+    class="scpair"><details
+    class="scrg" id="sc_rg"><summary>Pick colours from image</summary><div
+    class="rgui" id="rg_ui"><div
+    class="rg-top"><span>Pick colours</span><button
+    type="button" id="rg_done">Done</button></div><small
+    id="rg_h"></small><div
+    class="rg-wrap"><div
+    class="rg-stage" id="rg_stage"><div
+    class="rg-zoom" id="rg_zoom"><canvas
+    id="rg_img"></canvas><canvas
+    id="rg_ov"></canvas></div><div
+    class="rg-loupe" id="rg_loupe"></div><button
+    type="button" class="rg-z" id="rg_z" hidden aria-label="Reset zoom">1×</button></div></div><div
+    class="rg-bar"><div
+    class="rg-seg" id="rg_tools" role="group" aria-label="Selection tool"><button
+    type="button" class="rgi" data-rt="brush" aria-pressed="true" aria-label="Brush"><svg
+    viewBox="0 0 24 24" aria-hidden="true"><path
+    d="M20 4l-8.5 8.5"/><path
+    d="M9.5 11.5c-2.5 0-4 1.7-4 4 0 1.3-.8 2.5-2 3.5 3 .8 8-.2 8-4.2"/></svg></button><button
+    type="button" class="rgi" data-rt="box" aria-pressed="false" aria-label="Box"><svg
+    viewBox="0 0 24 24" aria-hidden="true"><rect
+    x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/></svg></button><button
+    type="button" class="rgi" data-rt="eye" aria-pressed="false" aria-label="Eyedropper"><svg
+    viewBox="0 0 24 24" aria-hidden="true"><path
+    d="M14.5 6.5l3 3"/><path
+    d="M16 4.5a2.1 2.1 0 013 3l-2 2-3-3z"/><path
+    d="M13.5 8.5L5 17v3h3l8.5-8.5"/></svg></button></div><div
+    class="rg-seg"><button
+    type="button" class="rgi" id="rg_undo" aria-label="Undo"><svg
+    viewBox="0 0 24 24" aria-hidden="true"><path
+    d="M9 14L4 9l5-5"/><path
+    d="M4 9h10a6 6 0 010 12h-3"/></svg></button><button
+    type="button" class="rgi" id="rg_redo" aria-label="Redo"><svg
+    viewBox="0 0 24 24" aria-hidden="true"><path
+    d="M15 14l5-5-5-5"/><path
+    d="M20 9H10a6 6 0 000 12h3"/></svg></button></div><button
+    type="button" class="rg-txt" id="rg_clear">Clear</button><button
+    type="button" class="rgi" id="rg_fs" aria-label="Full screen"><svg
+    class="ic-ex" viewBox="0 0 24 24" aria-hidden="true"><path
+    d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg
+    class="ic-co" viewBox="0 0 24 24" aria-hidden="true"><path
+    d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button></div><label
+    class="rg-size"><span>Size</span><input
+    type="range" id="rg_size" min="3" max="28" value="12" aria-label="Brush size"></label><div
+    class="rg-strip" id="rg_strip"></div></div></details><details
+    class="scrg" id="sc_ed"><summary>Edit colour roles <span
+    class="ed-warn" id="ed_warn" hidden>Low contrast</span></summary><div
+    class="rgb"><small
+    id="ed_h"></small><div
+    class="ed-roles" id="ed_roles"></div><div
+    class="ed-pool" id="ed_pool"></div><div
+    class="ed-cc" id="ed_cc"></div><div
+    class="scsa"><button
+    type="button" id="ed_rot">Rotate roles</button><label
+    class="ed-cust">Custom<input
+    type="color" id="ed_col" value="#888888" aria-label="Custom colour"></label><button
+    type="button" id="ed_reset">Reset</button></div></div></details></div><small
+    class="scpv">Preview: your background with sample text and a button on top. This is what Copy production CSS exports.</small><div
+    class="scm sctb" id="sc_mock" data-t="3"><nav><b>Brand</b><span>Work</span><span>About</span><span>Contact</span></nav><div><h3>Colour that follows the art</h3><p>A background tuned to the active image, with type that stays readable.</p><button
+    class="cta" type="button">Get started</button></div></div><div
+    class="scsa"><button
+    id="sc_css" type="button">Copy production CSS</button></div></div></details></section><dialog
+    id="sc_view" aria-label="Image viewer"><div
+    id="sc_vb"><img
+    id="sc_vi" alt=""></div><button
+    class="svx" data-v="x">Close</button><button
+    class="svn p" data-v="p" aria-label="Previous">‹</button><button
+    class="svn n" data-v="n" aria-label="Next">›</button><div
+    id="sc_vc"></div></dialog><div
+    id="stats"></div><div
+    id="warn" role="alert"></div>
+<div
+    class="head"><div><h2>Your library</h2><small
+    id="shown"></small></div><div><button
+    class="main" id="all_b" hidden>Select all</button><button
+    class="main" id="sel_b">Select</button><button
+    class="main ic1" id="sv_b" aria-label="Save view" title="Save view"><svg
+    class="ic" viewBox="0 0 24 24" aria-hidden="true"><path
+    d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path
+    d="M7 3v5h8V3M7 21v-7h10v7"/></svg></button><button
+    class="main ic1" id="sync_b" aria-label="Sync status" title="Sync status"><svg
+    class="icon-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path
+    d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path
+    d="M21 3v5h-5"/></svg><svg
+    class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path
+    d="M20 6 9 17l-5-5"/></svg></button><button
+    class="main ic1" id="al_b" aria-label="Find on AniList" title="Find on AniList"><svg
+    class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle
+    cx="11" cy="11" r="6.5"/><path
+    d="M16 16l5 5"/></svg></button><button
+    class="main ic1" id="add" aria-label="Add title" title="Add title"><svg
+    class="ic" viewBox="0 0 24 24" aria-hidden="true"><path
+    d="M12 5v14M5 12h14"/></svg></button></div></div>
+<div class="seg" id="tabs" role="group" aria-label="Folders"></div>
+<section id="ins" class="ins" hidden></section>
+<div
+    class="find"><button
+    id="fb" aria-expanded="false">≡ Advanced filters</button><div
+    id="sv" aria-label="Saved views"></div><div
+    id="more" hidden><label>Status<select
+    id="fs"></select></label><label>Genre<select
+    id="fg"></select></label><label>Score<select
+    id="min"><option
+    value="">Any</option><option
+    value="9">9 and up</option><option
+    value="8">8 and up</option><option
+    value="7">7 and up</option><option
+    value="6">6 and up</option><option
+    value="none">Not rated</option></select></label><label><input
+    type="checkbox" id="nc">Missing cover</label></div></div>
+
+<div
+    class="bar"><div
+    class="seg" id="sorts" role="group" aria-label="Sort"></div><div
+    class="seg" id="views" role="group" aria-label="View" style="margin-left:auto"><button
+    data-v="grid" aria-label="Grid view" title="Grid"><svg
+    class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect
+    x="4" y="4" width="7" height="7" rx="1.2"/><rect
+    x="13" y="4" width="7" height="7" rx="1.2"/><rect
+    x="4" y="13" width="7" height="7" rx="1.2"/><rect
+    x="13" y="13" width="7" height="7" rx="1.2"/></svg></button><button
+    data-v="rows" aria-label="List view" title="List"><svg
+    class="ic" viewBox="0 0 24 24" aria-hidden="true"><path
+    d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button></div></div>
+<div id="note" role="status"></div><div id="bk" hidden></div><div id="list"></div>
+<div
+    class="seg" id="io" role="group" aria-label="Import and export"><button
+    id="im">Import Comix / backup</button><button
+    id="gb" hidden></button><button
+    id="ij">Import JSON</button><button id="ir" hidden>Restore one title…</button><input
+    id="jf" type="file" hidden><button
+    id="xj">Export JSON</button><button
+    id="xc">Export CSV</button><button id="xr" hidden>Export raw recovery</button><button
+    id="xa">Export app data</button><button
+    id="ia">Import app data</button><input
+    id="af" type="file" accept=".json,application/json" hidden><button
+    id="dm">Add demo title</button><button
+    id="dx">Remove demos</button><input
+    id="file" type="file" accept=".xlsx,.json,.csv" hidden></div>
+</div><section
+    id="page" hidden></section><section
+    id="trends" class="vw" hidden></section><section
+    id="profile" class="vw" hidden></section></main><div
+    id="selbar" hidden></div>
+<dialog id="lb" aria-label="Cover gallery"></dialog>
+<dialog id="view" aria-label="Title details"></dialog>
+<dialog id="rmd" aria-label="Remove missing titles"></dialog>
+<dialog id="dlg"><form method="dialog" id="f"></form></dialog>
+<script>
+
+
+const showErr=m => {
+  try {
+    const w=document.querySelector('#warn');
+    if(w) w.textContent='Something went wrong ('+(m==='Script error.'? 'a script from another site failed':m)+'). If it keeps happening, export a backup and reload.'
+  } catch(_) { }
+};
+addEventListener('error',e => showErr((e.message||'unknown')+(e.filename&&e.message!=='Script error.'? ' at '+e.filename.split('/').pop()+':'+e.lineno:'')));
+addEventListener('unhandledrejection',e => showErr(String((e.reason&&e.reason.message)||e.reason||'unknown')));
+
+const idb=new Promise((ok,no) => {
+  const r=indexedDB.open('manhwa-shelf',1);
+  r.onupgradeneeded=() => r.result.createObjectStore('d');
+  r.onsuccess=() => ok(r.result);
+  r.onerror=() => no(r.error)
+});
+
+const run=async (mode,f) => {
+  const db=await idb;
+  return new Promise((ok,no) => {
+    const t=db.transaction('d',mode),q=f(t.objectStore('d'));
+    t.oncomplete=() => ok(q.result);
+    const fail=() => no(t.error||q?.error||new DOMException('IndexedDB transaction failed','UnknownError'));
+    t.onerror=t.onabort=fail;
+    if(q) q.onerror=fail
+  })
+};
+
+const doc=p => ({ set: v => run('readwrite',o => o.put(v,p)),delete: () => run('readwrite',o => o.delete(p)),onSnapshot: (cb,err) => run('readonly',o => o.get(p)).then(v => cb({ exists: !!v,data: () => v,metadata: { fromCache: false } }),err) });
+
+const collection=p => ({
+doc: k => doc(p+'/'+k),onSnapshot: async (cb,err) => {
+    try {
+      const db=await idb;
+      const docs=await new Promise((ok,no) => {
+        const t=db.transaction('d','readonly'),o=t.objectStore('d'),r=IDBKeyRange.bound(p+'/',p+'/\uffff');
+        const keys=o.getAllKeys(r),vals=o.getAll(r);
+        const fail=() => no(t.error||keys.error||vals.error||new DOMException('IndexedDB collection read failed','UnknownError'));
+        t.oncomplete=() => ok(keys.result.map((k,n) => ({id:k.slice(p.length+1),data:() => vals.result[n]})));
+        t.onerror=t.onabort=fail;
+        keys.onerror=vals.onerror=fail
+      });
+      cb({docs})
+    } catch(e) {
+      err(e)
+    }
+  }
+});
+
+window.claude={  
+use: async n => ({    
+db: { doc,collection },user: { id: async () => 'me' },downloads: {      
+save: async ({ filename,data }) => {
+        const a=document.createElement('a');
+        const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));
+        a.href=url;
+        a.download=filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url),60000)
+      }    
+}  
+}[n])
+};
+
+Promise.resolve(navigator.storage?.persist?.()).catch(() => {});
+if('serviceWorker' in navigator) addEventListener('load',() => {
+  const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(() => { });
+  navigator.serviceWorker.addEventListener('controllerchange',() => {
+    if(!had||document.getElementById('upd_bar')) return;
+    const b=document.createElement('div');
+    b.id='upd_bar';
+    b.setAttribute('role','status');
+    b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99999;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;background:#181c22;color:#eef0f2;border:1px solid #303743;border-radius:12px;box-shadow:0 8px 24px #0008;font-size:14px';
+    b.innerHTML='<span>Shelf was updated.</span><span><button type="button" class="main" id="upd_go">Reload</button> <button type="button" id="upd_x" aria-label="Dismiss">Later</button></span>';
+    document.body.appendChild(b);
+    b.querySelector('#upd_go').onclick=() => location.reload();
+    b.querySelector('#upd_x').onclick=() => b.remove()
+  })
+});
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/7.0.0/fuse.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js" crossorigin="anonymous" defer></script>
+<script defer src="js/01-core.js"></script>
+<script defer src="js/02-storage-sync.js"></script>
+<script defer src="js/03-library-render.js"></script>
+<script defer src="js/04-import-export.js"></script>
+<script defer src="js/05-reviews-insights.js"></script><script defer src="js/06-showcase.js"></script>
+
+<script defer src="js/07-settings-theme-data.js"></script>
+<script defer src="js/26-cloud-sync.js"></script>
+
+<dialog
+    id="dp_dlg" aria-label="Find duplicates"><header><h3>Find duplicates</h3><button
+    type="button" data-dpx aria-label="Close">×</button></header><div
+    id="dp_res"></div></dialog>
+<dialog
+    id="al_dlg" aria-label="Find on AniList"><header><h3>Find on AniList</h3><button
+    type="button" data-alx aria-label="Close">×</button></header><form
+    id="al_f"><input
+    id="al_q" type="search" placeholder="Search a manga or manhwa title" autocomplete="off"><button
+    class="main" type="submit">Search</button></form><div
+    id="al_res"><p>Pick a result to add it with its cover, genres and chapter count.</p></div></dialog>
+
+<dialog
+    id="au_dlg" aria-label="Update from AniList"><header><h3>Update from AniList</h3><button
+    type="button" data-aux aria-label="Close">×</button></header><div
+    id="au_body"></div><div
+    id="au_foot"></div></dialog>
+<script defer src="js/08-anilist-backup-reminder.js"></script>
+<script defer src="js/09-edit-form.js"></script>
+
+<script defer src="js/10-popup-behaviour.js"></script>
+
+<script defer src="js/11-announce-undo-titlepage.js"></script>
+<script defer src="js/12-arena.js"></script><script defer src="js/13-visibility.js"></script>
+<script defer src="js/14-studio-trackers.js"></script>
+
+<script defer src="js/15-covers-find-dialog.js"></script>
+<script defer src="js/16-number-boxes.js"></script>
+<script defer src="js/17-match-showcase.js"></script>
+
+<script defer src="js/18-webgl-sky.js"></script>
+
+<script defer src="js/19-glass-header.js"></script>
+
+<script defer src="js/20-fx-controls.js"></script>
+
+<script defer src="js/21-ui-pass.js"></script>
+
+<script defer src="js/22-window-manager.js"></script>
+
+<script defer src="js/23-notion-editor.js"></script>
+
+<script defer src="js/24-scroll-flag.js"></script>
+
+<script defer src="js/25-showcase-add-tap.js"></script>
+</body></html>

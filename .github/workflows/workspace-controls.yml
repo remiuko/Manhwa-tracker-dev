@@ -1,0 +1,28 @@
+name: Workspace control interaction tests
+
+on:
+  push:
+    branches:
+      - feature/performance-architecture-v1-16
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  workspace-control-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check edited JavaScript syntax
+        run: |
+          node --check js/23-notion-editor.js
+          node --check js/14-studio-trackers.js
+      - name: Test Workspace and Title Page buttons and sliders
+        run: node --test tests/workspace-control-interactions.test.js tests/notion-editor-customisation.test.js tests/customizer-regression.test.js tests/window-manager-regression.test.js

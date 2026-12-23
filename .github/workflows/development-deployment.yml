@@ -1,0 +1,27 @@
+name: Development deployment record
+
+on:
+  push:
+    branches:
+      - feature/performance-architecture-v1-16
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: development-deployment-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  register:
+    name: Publish development deployment record
+    runs-on: ubuntu-latest
+    environment:
+      name: development
+      url: https://vercel.com/wsd59180-4748/manhwa-shelf-dev
+    steps:
+      - name: Confirm development build reference
+        run: |
+          echo "Development deployment recorded for commit ${GITHUB_SHA}."
+          echo "Vercel automatically builds this development branch."

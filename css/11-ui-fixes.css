@@ -1,0 +1,500 @@
+/* Manhwa shelf - Title page column alignment and later UI fixes */
+
+/* ---- ui_fix_pass ---- */
+/* 1. Title page: the details column stays inside the page, lined up with the box above it */
+#page .cols>aside{min-width:0;grid-template-columns:minmax(0,1fr)}
+#page .cols>aside>*,#page .cols .props{min-width:0;max-width:100%;box-sizing:border-box}
+#page .props select{max-width:100%}
+/* 2. Background layer: its own GPU layer, a little taller than the screen, never drawn black */
+#pgbg{top:-8vh;bottom:-8vh;left:0;right:0;inset-inline:0;background-color:var(--bg-base,#0b0d11);-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden;contain:layout paint style}
+#pgbg .fxcv{-webkit-transform:translateZ(0);transform:translateZ(0)}
+html.is-scrolling #pgbg:not([data-t="5"]),html.is-scrolling .sctb:not(#pgbg),html.is-scrolling .sctb:not(#pgbg)>.wisp{animation-play-state:paused!important}
+/* 3. Top bar: folder tabs, search, then the buttons, all on one row; dropdowns sit above everything */
+@media(min-width:701px){
+  html:root:not(.g1):not(.g2):not(.g3) #nav{flex-wrap:nowrap!important;gap:0 10px!important}
+  html:root:not(.g1):not(.g2):not(.g3) #nav .wm{order:1!important;flex:0 0 auto!important;min-width:0}
+  html:root:not(.g1):not(.g2):not(.g3) #nav .sch{order:2!important;flex:1 1 0!important;width:auto!important;min-width:150px!important;max-width:none!important;margin:0 !important;height:38px!important}
+  html:root:not(.g1):not(.g2):not(.g3) #nav .nl{order:3!important;flex:0 1 auto!important;min-width:0;margin:0 0 0 auto!important}
+  html:root:not(.g1):not(.g2):not(.g3) #nav .sch kbd{display:none}
+}
+html body .pop{z-index:2147483350!important}
+/* 5. Settings opens as a normal window, so the Palette (and other panels) stay open and usable beside it */
+#um_ov,#um_ov.on{display:none!important}
+#um_dlg[open]:not(:modal){position:fixed;inset:0;margin:auto;height:fit-content;z-index:2147483100;box-shadow:0 28px 70px #000b,0 0 0 1px var(--line)}
+/* pinch to resize: windows take two-finger gestures themselves, one-finger scrolling still works */
+dialog.wmx-on,#sc .scsb,#more{touch-action:pan-x pan-y}
+/* no highlight ring around the × close buttons (they were auto-focused when a window opened) */
+html:root dialog button[aria-label="Close"],html:root dialog header>button,html:root dialog [data-x],html:root dialog [data-alx],html:root dialog [data-aux],html:root dialog [data-dpx],html:root dialog .nx-x{-webkit-tap-highlight-color:transparent}
+html:root dialog button[aria-label="Close"]:focus:not(:focus-visible),html:root dialog header>button:focus:not(:focus-visible),html:root dialog [data-x]:focus:not(:focus-visible),html:root dialog [data-alx]:focus:not(:focus-visible),html:root dialog [data-aux]:focus:not(:focus-visible),html:root dialog [data-dpx]:focus:not(:focus-visible),html:root dialog .nx-x:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+/* taps register on the first touch: no double-tap-zoom delay on buttons */
+button,summary,[role="button"],label,#sc_add{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* 6. "2 of 11" moves to the top corner, clear of the picture, and is fainter */
+.scs .scpill{left:auto;right:12px;transform:none;background:rgba(10,12,16,.08);color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.05)}
+
+/* QA fixes: advanced filter labels must not overlap; review validation message */
+.find #more label{flex:1 0 auto;min-width:max-content;gap:8px;white-space:nowrap}
+.find #more label select{width:auto;margin:0;flex:1 0 auto}
+.ract .rv-err{flex-basis:100%;margin:6px 0 0;font-size:13px;color:#ff8a80}
+/* QA fix: title page sidebar number fields pushed the page wider than the screen */
+#page .props,#page .props label,#page .props .nx-pnum{min-width:0}
+#page .props .nx-pnum input{flex:1 1 0;min-width:0;width:100%}
+/* header stays on screen while scrolling */
+html:root:not(.g1):not(.g2):not(.g3) body #nav,html body #nav{position:sticky!important;top:0;z-index:40!important;padding-top:max(12px,env(safe-area-inset-top,0px))!important;background:color-mix(in srgb,var(--surf) 72%,transparent)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+/* panels still scroll by touch or trackpad, without showing scrollbars */
+html body .scsb,html body .scsb *,html body .fxp,html body .fxp *,html body .pop,html body .pop *,html body #more{scrollbar-width:none!important}
+html body .scsb::-webkit-scrollbar,html body .scsb *::-webkit-scrollbar,html body .fxp::-webkit-scrollbar,html body .fxp *::-webkit-scrollbar,html body .pop::-webkit-scrollbar,html body .pop *::-webkit-scrollbar,html body #more::-webkit-scrollbar{display:none!important}
+
+/* ---- contrast_guard ---- */
+/* Background-agnostic readability across every page, card, rail, panel, and dialog */
+:root{
+  --guard-surface:rgba(15,19,26,.82);
+  --guard-surface-strong:rgba(15,19,26,.94);
+  --guard-border:rgba(241,245,249,.16);
+  --guard-text:#f8fafc;
+  --guard-text-muted:#cbd5e1;
+  --guard-text-subtle:#94a3b8;
+}
+
+/* Top bar & navigation links */
+html #nav .sch,
+html #nav .um button:not(#um_me),
+html #nav #trk{
+  color:var(--guard-text)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+}
+html #nav #trk button:not([aria-pressed=true]){
+  color:var(--guard-text-muted)!important;
+}
+
+/* Left navigation rail (Profile & Data pages) */
+#me aside.snav,
+#dp_nav.snav{
+  background:var(--guard-surface)!important;
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  border:1px solid var(--guard-border)!important;
+  border-radius:14px;
+  padding:8px;
+  box-shadow:0 10px 28px rgba(0,0,0,.32);
+}
+#me aside.snav button.mi,
+#dp_nav.snav button.mi{
+  color:var(--guard-text-muted)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.65);
+}
+#me aside.snav button.mi:hover,
+#dp_nav.snav button.mi:hover,
+#me aside.snav button.mi.on,
+#dp_nav.snav button.mi.on{
+  color:var(--guard-text)!important;
+  background:rgba(255,255,255,.14)!important;
+}
+
+/* Profile & Data headers, lead copy, and stat cards */
+#me_hd,
+#dp .lead,
+#dp .vh h2,
+#dp .vh small,
+#lib .head h2,
+#lib .head small{
+  color:var(--guard-text)!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.72);
+}
+#me_hd{
+  background:linear-gradient(180deg,rgba(15,19,26,.55) 0%,var(--guard-surface-strong) 100%)!important;
+  border-color:var(--guard-border)!important;
+}
+#me_hd .mst small,
+#dp .vh small,
+#lib .head small{
+  color:var(--guard-text-muted)!important;
+}
+
+/* Library cards, rows, selection bar, and Arena rankings */
+#list article h2,
+#list .row h2,
+#ar_top .ar_gc h2,
+#ar_top .ar_box h3{
+  color:var(--guard-text)!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.78);
+}
+#list .meta,
+#list .row .meta,
+#ar_top .ar_meta,
+#ar_top .mut{
+  color:var(--guard-text-muted)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.72);
+}
+#list .row,
+#ar_top .ar_box,
+#ar_top .ar_tr,
+#selbar button,
+#selbar .q{
+  background:var(--guard-surface)!important;
+  color:var(--guard-text)!important;
+  border-color:var(--guard-border)!important;
+}
+
+/* Title detail page: header, details rail, journey, AI overview, reviews */
+#page>.back,
+#me>.back,
+#dp>.back{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:none;
+  border:0;
+  padding:4px 0 12px;
+  font:inherit;
+  font-size:14px;
+  cursor:pointer;
+  color:var(--guard-text-muted)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.7);
+}
+#page>.back:hover,
+#me>.back:hover,
+#dp>.back:hover{
+  color:var(--guard-text)!important;
+}
+#um_dlg .back.um-lib-back{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:none;
+  border:0;
+  padding:0 8px 0 0;
+  font:inherit;
+  font-size:14px;
+  cursor:pointer;
+  color:var(--guard-text-muted)!important;
+}
+#um_dlg .back.um-lib-back:hover{
+  color:var(--guard-text)!important;
+}
+#page .hd,
+#page .props,
+#page .jd,
+#page .sx,
+#page .dbox,
+#page .rv,
+#page .cmt,
+#page .pg{
+  background:var(--guard-surface)!important;
+  color:var(--guard-text)!important;
+  border-color:var(--guard-border)!important;
+}
+#page :is(.props label,.sm,.cm-t,.empty,.pv,.dsc>summary){
+  color:var(--guard-text-muted)!important;
+}
+#page :is(h2,h3,h4,.cm-p,.cp,.wr-h){
+  color:var(--guard-text)!important;
+}
+
+/* Title page rating / review dropdowns: show full posted review without clipping or line-clamping */
+#page :is(.rv,.reviewbox,.rvc,.rv-item,.rv-body,.rv-open,details.rv-dd,[data-rv-panel]),
+#page .rv :is(p,div,section,article,.txt,.body,.content,.cp){
+  max-height:none!important;
+  -webkit-line-clamp:unset!important;
+  line-clamp:unset!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  white-space:normal!important;
+}
+#page :is(details[open],.rv.open,.rv.expanded,.is-open) :is(.rv-body,.rv-panel,.body,.txt,p){
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+
+/* Popups, advanced filters, Studio/Arena/Settings dialogs, banners */
+dialog[open],
+#um_dlg[open],
+dialog.stu[open],
+#lay_dlg[open],
+#trk_dlg[open],
+#ar_dlg[open],
+#al_dlg[open],
+#dp_dlg[open],
+#au_dlg[open],
+#more.on,
+#more[open],
+.pop.on,
+.pop.open,
+.scsb.on,
+#bk,
+#ud,
+.vis{
+  background-color:var(--guard-surface-strong)!important;
+  color:var(--guard-text)!important;
+  border-color:var(--guard-border)!important;
+}
+.pop[hidden],
+#more[hidden]:not(.on):not([open]){
+  display:none!important;
+}
+dialog :is(p,small,.mut,label,.ar_c small),
+#um_dlg :is(p,small,.mut,label),
+#more label,
+.scsb :is(p,small,.mut,label),
+#bk span,
+#ud span,
+.vis :is(.mut,small,.vrow.off span){
+  color:var(--guard-text-muted)!important;
+}
+
+/* Subtle scrim under Match Showcase so bright skies never wash out text */
+html.pgm #pgbg::after{
+  background:radial-gradient(circle at 50% 25%,rgba(10,13,18,.28),rgba(10,13,18,.65))!important;
+}
+
+/* ---- window_ux_v2 ---- */
+/* Figma / Linear / macOS-grade responsive floating panels & drag/resize handles */
+dialog.wx-ready,
+#um_dlg.wx-ready,
+.fxp.wx-ready,
+.scsb.wx-ready{
+  position:fixed!important;
+  margin:0!important;
+  max-width:none!important;
+  max-height:none!important;
+  box-sizing:border-box!important;
+  will-change:transform,width,height;
+  contain:layout style;
+  border-radius:16px!important;
+  box-shadow:0 24px 64px rgba(0,0,0,.55),0 0 0 1px rgba(241,245,249,.18)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(135%);
+  backdrop-filter:blur(22px) saturate(135%);
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+dialog.wx-ready:not([open]),
+.fxp.wx-ready:not(.on):not(.open):not([open]),
+.scsb.wx-ready:not(.on):not(.open):not([open]){display:none!important}
+dialog.wx-ready.wx-active,
+.fxp.wx-ready.wx-active,
+.scsb.wx-ready.wx-active{
+  box-shadow:0 28px 72px rgba(0,0,0,.68),0 0 0 1.5px color-mix(in srgb,var(--acc,#60a5fa) 65%,rgba(255,255,255,.28))!important;
+}
+/* Drag bar: grab cursor + generous touch target + no text selection */
+.wx-drag-handle{
+  cursor:grab!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+  touch-action:none!important;
+  flex:0 0 auto;
+}
+.wx-drag-handle:active,
+.wx-dragging .wx-drag-handle{
+  cursor:grabbing!important;
+}
+/* Prevent iframe/select/text flicker while dragging or resizing */
+html.wx-interacting,
+html.wx-interacting *{
+  user-select:none!important;
+  -webkit-user-select:none!important;
+}
+html.wx-interacting .wx-ready{
+  transition:none!important;
+}
+/* Crisp, generous 8-way edge/corner resize handles (invisible until hover/active) */
+.wx-rz{
+  position:absolute;
+  z-index:20;
+  touch-action:none;
+}
+.wx-rz[data-dir="n"]{top:-4px;left:12px;right:12px;height:10px;cursor:ns-resize}
+.wx-rz[data-dir="s"]{bottom:-4px;left:12px;right:12px;height:10px;cursor:ns-resize}
+.wx-rz[data-dir="e"]{right:-4px;top:12px;bottom:12px;width:10px;cursor:ew-resize}
+.wx-rz[data-dir="w"]{left:-4px;top:12px;bottom:12px;width:10px;cursor:ew-resize}
+.wx-rz[data-dir="ne"]{top:-5px;right:-5px;width:18px;height:18px;cursor:nesw-resize}
+.wx-rz[data-dir="nw"]{top:-5px;left:-5px;width:18px;height:18px;cursor:nwse-resize}
+.wx-rz[data-dir="se"]{bottom:-5px;right:-5px;width:22px;height:22px;cursor:nwse-resize}
+.wx-rz[data-dir="sw"]{bottom:-5px;left:-5px;width:18px;height:18px;cursor:nesw-resize}
+/* Subtle corner grip indicator on bottom-right for discoverability on iPad/touch */
+.wx-rz[data-dir="se"]::after{
+  content:"";
+  position:absolute;
+  right:6px;
+  bottom:6px;
+  width:10px;
+  height:10px;
+  border-right:2px solid rgba(248,250,252,.38);
+  border-bottom:2px solid rgba(248,250,252,.38);
+  border-radius:0 0 3px 0;
+  transition:border-color .15s ease;
+}
+.wx-ready:hover .wx-rz[data-dir="se"]::after,
+.wx-rz[data-dir="se"]:hover::after,
+.wx-resizing .wx-rz[data-dir="se"]::after{
+  border-color:rgba(248,250,252,.85);
+}
+/* Scrollable body inside floating windows */
+.wx-ready>.wx-body{
+  flex:1 1 auto;
+  overflow:auto;
+  min-height:0;
+  -webkit-overflow-scrolling:touch;
+}
+
+@media(prefers-contrast:more){
+  :root{
+    --guard-surface:#0b0e14;
+    --guard-surface-strong:#090c10;
+    --guard-border:rgba(255,255,255,.42);
+    --guard-text:#ffffff;
+    --guard-text-muted:#e2e8f0;
+  }
+}
+
+
+/* Navigation keyboard focus: retain a visible, high-contrast cue across themes. */
+html #nav :is(.nl button,.wm,.sch input,.sch button):focus-visible{
+  outline:2px solid var(--acc,#60a5fa)!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--bg-base,#0b0d11) 78%,transparent)!important;
+  position:relative;
+  z-index:2;
+}
+@media(prefers-reduced-motion:reduce){
+  html #nav :is(.wm,.nl button,.sch input,.sch button){
+    scroll-behavior:auto!important;
+    transition-duration:0s!important;
+    animation-duration:0.01ms!important;
+    animation-iteration-count:1!important;
+  }
+}
+
+
+/* ---- first visual refresh: stable match-showcase sky + lighter page rails ---- */
+/* Keep the matched page background pinned to the viewport. Avoid paint containment,
+   overscan sizing and forced transforms that can trigger Safari layer churn while scrolling. */
+html.pgm #pgbg{
+  inset:0!important;
+  top:0!important;
+  right:0!important;
+  left:0!important;
+  /* iOS Safari's visual viewport changes as browser chrome collapses.
+     Anchor the backdrop to the largest viewport so its canvas doesn't
+     repeatedly resize/reframe during ordinary page scrolling. */
+  bottom:auto!important;
+  height:100vh!important;
+  height:100lvh!important;
+  min-height:100lvh!important;
+  transform:none!important;
+  -webkit-transform:none!important;
+  will-change:auto!important;
+  -webkit-backface-visibility:visible!important;
+  backface-visibility:visible!important;
+  contain:layout style!important;
+  background-color:var(--bg-base,#0b0d11)!important;
+}
+/* The page's baked Sky image should not pan as the viewport scrolls. */
+html.pgm #pgbg[data-gl][data-t="5"]{
+  animation:none!important;
+  background-position:50% 50%!important;
+}
+
+/* Left-side Profile and Data navigation: remove the enclosing rail and button tiles. */
+#me aside.snav,
+#dp_nav.snav{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  padding:0!important;
+}
+#me aside.snav button.mi,
+#dp_nav.snav button.mi{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:8px!important;
+  padding:10px 8px!important;
+}
+#me aside.snav button.mi:hover,
+#dp_nav.snav button.mi:hover,
+#me aside.snav button.mi.on,
+#dp_nav.snav button.mi.on{
+  background:rgba(255,255,255,.09)!important;
+}
+
+
+/* Match-showcase contrast: keep Settings legible even over the brightest Sky palette. */
+html.pgm #um_dlg[open]{
+  background:rgba(12,16,23,.97)!important;
+  color:#f8fafc!important;
+  border-color:rgba(241,245,249,.22)!important;
+}
+html.pgm #um_dlg :is(h3,.opt h4,.um-row b,.um-sec b,.um-body>p){
+  color:#f8fafc!important;
+}
+html.pgm #um_dlg :is(small,.um-row small,.um-body .um-hint){
+  color:#cbd5e1!important;
+}
+/* Release state beside the title cover is informational, not an inline editor. */
+#page .rj-pill{
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  box-sizing:border-box;
+  padding:5px 11px;
+  border:1px solid color-mix(in srgb,var(--acc,#9fc1ff) 34%,transparent);
+  border-radius:999px;
+  background:color-mix(in srgb,var(--acc,#9fc1ff) 13%,transparent);
+  color:var(--t1,#f1f5f9);
+  font-size:12px;
+  font-weight:600;
+  line-height:1;
+}
+#page .rj-pill[data-release="completed"]{
+  border-color:rgba(196,162,255,.4);
+  background:rgba(196,162,255,.14);
+  color:#e5d5ff;
+}
+#page .rj-pill[data-release="ongoing"]{
+  border-color:rgba(74,222,128,.35);
+  background:rgba(74,222,128,.12);
+  color:#bbf7d0;
+}
+
+html.pgm #um_dlg :is(.opt label,.um-row em,.um-sec span){
+  color:#e2e8f0!important;
+}
+
+
+/* Reading status on a title page is informational; editing remains in the Library table. */
+#page .rj-status-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:28px;
+  box-sizing:border-box;
+  padding:5px 11px;
+  border:1px solid var(--guard-border,rgba(241,245,249,.2));
+  border-radius:999px;
+  background:var(--guard-surface,rgba(15,19,26,.72));
+  color:var(--guard-text,#f8fafc);
+  font-size:12px;
+  font-weight:650;
+  line-height:1;
+  white-space:nowrap;
+}
+#page .rj-status-pill[data-reading-status="completed"]{
+  border-color:rgba(196,162,255,.4);
+  background:rgba(196,162,255,.14);
+  color:#e5d5ff;
+}
+#page .rj-status-pill[data-reading-status="reading"],
+#page .rj-status-pill[data-reading-status="ongoing"]{
+  border-color:rgba(74,222,128,.35);
+  background:rgba(74,222,128,.12);
+  color:#bbf7d0;
+}
+#page .rj-status-pill[data-reading-status="dropped"]{
+  border-color:rgba(248,113,113,.35);
+  background:rgba(248,113,113,.12);
+  color:#fecaca;
+}

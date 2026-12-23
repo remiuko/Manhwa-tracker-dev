@@ -1,0 +1,120 @@
+name: Cloud sync regression tests
+
+on:
+  push:
+    branches:
+      - feature/cloud-deletion-safety-v1-15
+      - feature/performance-architecture-v1-16
+      - feature/v1-16-clean-review-base
+      - feature/v1-16-clean-review-2026-12-22
+  pull_request:
+    branches:
+      - main
+
+# Keep only the newest validation run for each branch while iterative fixes land.
+concurrency:
+  group: cloud-sync-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  cloud-sync-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run cloud-sync regression tests
+        run: node --test tests/*.test.js
+
+  cover-reservation-postgres-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Run real PostgreSQL cover reservation concurrency tests
+        run: bash tests/postgres/cover-reservation.integration.sh
+
+      - name: Run Supabase-style trigger role-context tests
+        run: bash tests/postgres/cover-storage-role-context.integration.sh
+
+  supabase-storage-api-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.7.0
+      - name: Initialise isolated local Supabase project
+        working-directory: tests/supabase-storage-integration
+        run: |
+          supabase init
+          mkdir -p supabase/.temp supabase/migrations
+          printf '%s\n' '1.112.1-node-26.15.1' > supabase/.temp/storage-version
+          cp cover-storage-guard.sql supabase/migrations/20261222000000_cover_storage_guard.sql
+          cp cover-migration-recovery.sql supabase/migrations/20261222000001_cover_migration_recovery.sql
+      - name: Start local Supabase services and apply test migration
+        working-directory: tests/supabase-storage-integration
+        run: |
+          supabase start -x realtime,imgproxy,mailpit,studio,edge-runtime,logflare,vector,postgres-meta,supavisor
+          docker ps --format '{{.Image}}' | grep -F 'storage-api:v1.112.1-node-26.15.1'
+          supabase db reset
+      - name: Export local-only API credentials
+        working-directory: tests/supabase-storage-integration
+        run: |
+          eval "$(supabase status -o env \
+            --override-name api.url=SUPABASE_URL \
+            --override-name auth.anon_key=SUPABASE_ANON_KEY \
+            --override-name auth.service_role_key=SUPABASE_SERVICE_ROLE_KEY)"
+          {
+            echo "SUPABASE_URL=$SUPABASE_URL"
+            echo "SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SUPABASE_SERVICE_ROLE_KEY"
+          } >> "$GITHUB_ENV"
+      - name: Exercise real local Supabase Storage API
+        working-directory: tests/supabase-storage-integration
+        run: node run-storage-api.integration.mjs
+      - name: Verify pg-delta captures custom triggers on managed Storage tables
+        working-directory: tests/supabase-storage-integration
+        run: |
+          supabase db query --file schema-capture-probe.sql
+          supabase db query --file schema-capture-probe-trigger.sql
+          supabase db diff --use-pg-delta --schema public,storage > /tmp/manhwa-storage-schema-diff.sql
+          tr '\n' ' ' < /tmp/manhwa-storage-schema-diff.sql | grep -Eiq 'CREATE (OR REPLACE )?FUNCTION[^;]*manhwa_shelf_schema_capture_probe'
+          tr '\n' ' ' < /tmp/manhwa-storage-schema-diff.sql | grep -Eiq 'CREATE TRIGGER[^;]*manhwa_shelf_schema_capture_probe'
+      - name: Stop local Supabase services
+        if: always()
+        working-directory: tests/supabase-storage-integration
+        run: supabase stop || true

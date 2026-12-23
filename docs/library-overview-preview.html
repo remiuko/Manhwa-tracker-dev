@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10141c">
+<title>Manhwa Shelf — Library overview preview</title>
+<style>
+:root{
+ color-scheme:dark;
+ --bg:#10141c;--surface:#171e29;--surface-2:#202a38;--well:#0c1118;
+ --line:#2c394a;--text:#f1f5f9;--muted:#9aa9bb;--subtle:#718096;
+ --accent:#66e3f5;--accent-soft:rgba(102,227,245,.12);
+ --good:#62d6a4;--warn:#f1bd73;--shadow:0 18px 48px rgba(0,0,0,.22);
+ --radius:14px;font:15px/1.5 Inter,Geist,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+html[data-theme="light"]{
+ color-scheme:light;
+ --bg:#f3f6f9;--surface:#fff;--surface-2:#eaf0f5;--well:#e8eef3;
+ --line:#d5dee7;--text:#18212b;--muted:#566575;--subtle:#6b7b8c;
+ --accent:#087f91;--accent-soft:rgba(8,127,145,.1);
+ --good:#16865c;--warn:#a96a12;--shadow:0 14px 36px rgba(22,38,54,.08)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}
+button,input,select{font:inherit}
+button,a,select{touch-action:manipulation}
+a{color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:9px}
+.skip:focus{top:12px}
+.site-head{position:sticky;top:0;z-index:10;padding: max(9px,env(safe-area-inset-top)) clamp(14px,3vw,34px) 10px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{max-width:1500px;margin:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:760;letter-spacing:.01em;padding:7px 2px;white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:850}
+.search{height:44px;min-width:0;display:flex;align-items:center;gap:10px;padding:0 13px;background:var(--surface);border:1px solid var(--line);border-radius:11px;color:var(--muted)}
+.search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text)}
+.search input::placeholder{color:var(--subtle)}
+.search kbd{font-size:11px;padding:2px 6px;border:1px solid var(--line);border-radius:5px;color:var(--subtle)}
+.nav-links{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;padding:1px 0 3px;scrollbar-width:thin}
+.nav-links a{flex:0 0 auto;min-height:44px;display:flex;align-items:center;padding:8px 13px;border-radius:9px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:600}
+.nav-links a[aria-current=page]{background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.nav-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
+.icon-btn,.add-btn{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);padding:8px 12px}
+.add-btn{background:var(--accent);border-color:var(--accent);color:#07171b;font-weight:750}
+main{width:min(1500px,100%);margin:0 auto;padding:24px clamp(14px,3vw,34px) max(40px,env(safe-area-inset-bottom))}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:8px 0 18px}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:var(--accent)}
+h1{font-size:clamp(26px,3.5vw,38px);line-height:1.1;letter-spacing:-.035em;margin:5px 0 4px}
+.lede{margin:0;color:var(--muted);font-size:13px}
+.intro-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+.stat{padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+.stat span{display:block;color:var(--subtle);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.stat strong{display:block;margin-top:2px;font-size:22px;line-height:1.3;font-weight:720}
+.stat small{color:var(--muted);font-size:11px}
+.showcase{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;margin:20px 0 26px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(112deg,var(--surface-2),var(--surface) 58%,var(--well))}
+.showcase-copy{position:relative;z-index:1;max-width:520px}
+.showcase h2{font-size:17px;margin:0 0 3px}
+.showcase p{margin:0;color:var(--muted);font-size:12px}
+.showcase-art{position:relative;flex:0 0 190px;height:72px}
+.showcase-art i{position:absolute;width:48px;height:68px;border:1px solid rgba(255,255,255,.22);border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.2);transform:rotate(-10deg);background:linear-gradient(155deg,#33566c,#152634)}
+.showcase-art i:nth-child(1){right:106px;top:2px;background:linear-gradient(155deg,#9b6b54,#31212c)}
+.showcase-art i:nth-child(2){right:65px;top:0;transform:rotate(3deg);background:linear-gradient(155deg,#4f8a8a,#1b303b)}
+.showcase-art i:nth-child(3){right:22px;top:3px;transform:rotate(12deg);background:linear-gradient(155deg,#9c8450,#3b2d2c)}
+.library-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:28px 0 14px}
+.library-head h2{font-size:19px;letter-spacing:-.02em;margin:0}
+.library-head p{font-size:12px;color:var(--muted);margin:2px 0 0}
+.folder-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 9px;scrollbar-width:thin}
+.folder-tabs button{flex:0 0 auto;min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--muted);font-size:12px;font-weight:650}
+.folder-tabs button[aria-pressed=true]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--text)}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.filter-btn{min-height:44px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-size:12px;font-weight:650}
+.toolbar select{min-height:44px;max-width:180px;padding:7px 30px 7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-size:12px}
+.view-toggle{display:flex;gap:3px;margin-left:auto;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--well)}
+.view-toggle button{min-width:44px;min-height:44px;border:0;border-radius:7px;background:transparent;color:var(--muted)}
+.view-toggle button[aria-pressed=true]{background:var(--surface-2);color:var(--text)}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:13px;margin:0 0 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.filters[hidden]{display:none}
+.saved-views{display:grid;gap:10px;padding:13px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.saved-views[hidden]{display:none}
+.saved-view-tools{display:flex;gap:8px;flex-wrap:wrap}
+.saved-view-tools input{flex:1 1 180px;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--well);color:var(--text)}
+.saved-view-list{display:flex;gap:7px;flex-wrap:wrap}
+.saved-view-item{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:9px;background:var(--well)}
+.saved-view-item button{min-height:36px;padding:5px 9px;border:0;border-radius:6px;background:transparent;color:var(--text);font-size:12px}
+.saved-view-item button:last-child{color:var(--muted)}
+.filters label{display:grid;gap:5px;color:var(--muted);font-size:11px;font-weight:700}
+.filters select{width:100%;min-height:44px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--well);color:var(--text)}
+.result-line{display:flex;justify-content:space-between;gap:12px;color:var(--subtle);font-size:11px;margin:8px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px 13px}
+ .card{min-width:0}
+.card[hidden]{display:none!important}
+.cover{position:relative;overflow:hidden;aspect-ratio:2/3;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#334a60,#121e2a);box-shadow:var(--shadow)}
+.cover:before,.cover:after{content:"";position:absolute;pointer-events:none}
+.cover:before{inset:12% 10% 18%;border:1px solid rgba(255,255,255,.28);border-radius:48% 48% 5px 5px;transform:rotate(-7deg)}
+.cover:after{width:130%;height:45%;left:-15%;bottom:-10%;background:linear-gradient(transparent,rgba(0,0,0,.5))}
+.cover em{position:absolute;z-index:1;left:12px;right:12px;bottom:13px;color:white;font-size:clamp(12px,1.2vw,16px);font-weight:850;line-height:1.08;text-shadow:0 2px 7px rgba(0,0,0,.7);font-style:normal;letter-spacing:-.025em}
+.cover .vol{position:absolute;top:9px;left:9px;padding:3px 6px;border-radius:5px;background:rgba(0,0,0,.45);color:white;font-size:9px;font-weight:750;letter-spacing:.08em}
+.cover.c2{background:linear-gradient(155deg,#775e52,#22202a 65%,#11151d)}
+.cover.c3{background:linear-gradient(150deg,#56827c,#24343d 60%,#111820)}
+.cover.c4{background:linear-gradient(145deg,#947d4f,#39313a 62%,#141720)}
+.cover.c5{background:linear-gradient(145deg,#5b638e,#25243b 60%,#111520)}
+.cover.c6{background:linear-gradient(145deg,#8b596c,#382a3c 65%,#131720)}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:8px 0 2px}
+.card h3{font-size:13px;line-height:1.3;margin:0;font-weight:680;overflow-wrap:anywhere}
+.status{font-size:10px;color:var(--muted);white-space:nowrap}
+.card-sub{font-size:11px;color:var(--subtle);margin-top:3px}
+.score{color:var(--warn);font-weight:750}
+.cards[data-view=list]{grid-template-columns:1fr;gap:9px}
+.cards[data-view=list] .card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.cards[data-view=list] .cover{grid-row:1/4;width:76px;aspect-ratio:2/3;box-shadow:none}
+.cards[data-view=list] .cover em{font-size:10px;left:6px;right:6px;bottom:7px}
+.cards[data-view=list] .card-meta{margin:0;justify-content:flex-start}
+.cards[data-view=list] .card-sub{margin:0}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+#feedback{min-height:22px;margin-top:12px;color:var(--muted);font-size:12px}
+@media(min-width:701px){
+ .nav{grid-template-columns:auto minmax(170px,1fr) auto auto;gap:12px}
+ .nav-links{grid-column:auto;overflow:visible;padding:0;justify-content:flex-end}
+ .nav-links a{padding-inline:10px;font-size:12px}
+ .nav-actions{grid-column:auto}
+ .cards{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
+}
+@media(min-width:701px) and (max-width:900px){
+ .brand-name{display:none}
+ .nav{grid-template-columns:auto minmax(150px,1fr) auto auto;gap:8px}
+ .nav-links{gap:2px}
+ .nav-links a{padding-inline:8px}
+ .nav-actions .icon-btn{padding-inline:9px}
+}
+@media(min-width:1200px){.cards{grid-template-columns:repeat(auto-fill,minmax(185px,1fr))}}
+@media(max-width:560px){
+ main{padding-top:17px}
+ .intro{align-items:flex-start;flex-direction:column}
+ .intro-actions{width:100%}
+ .stats{grid-template-columns:repeat(4,minmax(105px,1fr));gap:8px;overflow-x:auto;padding-bottom:3px}
+ .stat{padding:8px 10px}
+ .stat span{font-size:9px}
+ .stat strong{font-size:18px}
+ .stat small{display:none}
+ .showcase{padding:12px;min-height:78px;margin:16px 0 20px}
+ .showcase-art{flex-basis:86px;height:58px;transform:scale(.7);transform-origin:right center}
+ .filters{grid-template-columns:1fr}
+ .library-head{align-items:center;flex-direction:row}
+ .library-head h2{font-size:17px}
+ .filter-btn{padding-inline:10px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}
+}
+@media(max-width:360px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cover em{font-size:11px}.search kbd{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(prefers-contrast:more){:root{--line:#718096;--muted:#c4cfdb}.card-sub,.result-line{color:var(--muted)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#library">Skip to library</a>
+<header class="site-head">
+ <nav class="nav" aria-label="Main navigation preview">
+  <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">Manhwa Shelf</span></a>
+  <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search your library…" aria-label="Search titles"><kbd>/</kbd></label>
+  <div class="nav-links" aria-label="Sections">
+   <a href="#library" aria-current="page">Library</a><a href="#insights">Insights</a><a href="#showcase">Showcase</a><a href="#account">Account</a>
+  </div>
+  <div class="nav-actions" id="account"><button class="icon-btn" id="theme" type="button" aria-pressed="false" aria-label="Switch to light theme">☼</button><button class="add-btn" id="add" type="button">＋ Add title</button></div>
+ </nav>
+</header>
+<main id="overview">
+ <section class="intro" aria-labelledby="page-title">
+  <div><div class="eyebrow">Your reading space</div><h1 id="page-title">Your library</h1><p class="lede">A clearer overview of what you're reading, saving and finishing.</p></div>
+  <div class="intro-actions"><button class="icon-btn" type="button" id="sync">↻ Sync status</button><button class="icon-btn" type="button" id="save" aria-expanded="false" aria-controls="saved-views">▣ Saved views</button></div>
+ </section>
+ <section class="stats" id="insights" aria-label="Library summary">
+  <div class="stat"><span>Total titles</span><strong>148</strong><small>Across all folders</small></div>
+  <div class="stat"><span>Reading now</span><strong>12</strong><small>4 updated this week</small></div>
+  <div class="stat"><span>Completed</span><strong>84</strong><small>56% of your library</small></div>
+  <div class="stat"><span>Average score</span><strong>8.6</strong><small>From rated titles</small></div>
+ </section>
+ <section class="showcase" id="showcase" aria-label="Showcase preview">
+  <div class="showcase-copy"><div class="eyebrow">Showcase</div><h2>Your shelf, your atmosphere</h2><p>A compact banner keeps your featured art visible without pushing the library controls too far down.</p></div>
+  <div class="showcase-art" aria-hidden="true"><i></i><i></i><i></i></div>
+ </section>
+ <section id="library" aria-labelledby="library-title">
+  <div class="library-head"><div><h2 id="library-title">Browse titles</h2><p id="count">148 titles · All folders</p></div><button class="filter-btn" id="filters-toggle" type="button" aria-expanded="false" aria-controls="filters">＋ Advanced filters</button></div>
+  <div class="folder-tabs" role="group" aria-label="Library folders">
+   <button type="button" data-folder="all" aria-pressed="true">All titles <span>148</span></button>
+   <button type="button" data-folder="reading" aria-pressed="false">Reading <span>12</span></button>
+   <button type="button" data-folder="completed" aria-pressed="false">Completed <span>84</span></button>
+   <button type="button" data-folder="planned" aria-pressed="false">Plan to read <span>38</span></button>
+   <button type="button" data-folder="paused" aria-pressed="false">On hold <span>14</span></button>
+  </div>
+  <div class="toolbar">
+   <select id="sort" aria-label="Sort titles"><option value="updated">Recently updated</option><option value="title">Title A–Z</option><option value="score">Highest score</option></select>
+   <div class="view-toggle" role="group" aria-label="Library view"><button type="button" data-view="grid" aria-label="Grid view" aria-pressed="true">▦</button><button type="button" data-view="list" aria-label="List view" aria-pressed="false">☷</button></div>
+  </div>
+  <div class="filters" id="filters" hidden>
+   <label>Status<select id="status"><option value="all">Any status</option><option value="reading">Reading</option><option value="completed">Completed</option><option value="planned">Plan to read</option><option value="paused">On hold</option></select></label>
+   <label>Genre<select id="genre"><option value="all">All genres</option><option value="action">Action</option><option value="fantasy">Fantasy</option><option value="drama">Drama</option><option value="romance">Romance</option></select></label>
+   <label>Minimum score<select id="score"><option value="0">Any score</option><option value="7">7 and up</option><option value="8">8 and up</option><option value="9">9 and up</option></select></label>
+  </div>
+  <section class="saved-views" id="saved-views" hidden aria-label="Saved view controls"><div><strong>Saved views</strong><p class="lede">Save this combination of folder, filters, search and sorting for this preview session.</p></div><div class="saved-view-tools"><input id="view-name" type="text" maxlength="32" placeholder="Name this view" aria-label="Saved view name"><button class="filter-btn" id="save-view" type="button">Save current view</button><button class="filter-btn" id="clear-filters" type="button">Clear filters</button></div><div class="saved-view-list" id="saved-view-list" aria-live="polite"><span class="card-sub">No saved views yet.</span></div></section>
+  <div class="result-line"><span id="result-count" aria-live="polite">Showing 6 sample titles</span><span>Sample data · Preview only</span></div>
+  <div class="cards" id="cards" data-view="grid">
+   <article class="card" data-title="The Ember Crown" data-status="reading" data-genre="fantasy" data-score="9.4" data-updated="6"><div class="cover"><span class="vol">CHAPTER 82</span><em>THE<br>EMBER CROWN</em></div><div class="card-meta"><h3>The Ember Crown</h3><span class="status">Reading</span></div><div class="card-sub"><span class="score">★ 9.4</span> · Fantasy / Action</div></article>
+   <article class="card" data-title="A Scholar Reborn" data-status="completed" data-genre="drama" data-score="8.8" data-updated="5"><div class="cover c2"><span class="vol">COMPLETE</span><em>A SCHOLAR<br>REBORN</em></div><div class="card-meta"><h3>A Scholar Reborn</h3><span class="status">Completed</span></div><div class="card-sub"><span class="score">★ 8.8</span> · Drama</div></article>
+   <article class="card" data-title="The Silent Blade" data-status="reading" data-genre="action" data-score="8.2" data-updated="4"><div class="cover c3"><span class="vol">CHAPTER 41</span><em>THE SILENT<br>BLADE</em></div><div class="card-meta"><h3>The Silent Blade</h3><span class="status">Reading</span></div><div class="card-sub"><span class="score">★ 8.2</span> · Action</div></article>
+   <article class="card" data-title="Garden of Ash" data-status="planned" data-genre="romance" data-score="0" data-updated="3"><div class="cover c4"><span class="vol">NEW</span><em>GARDEN<br>OF ASH</em></div><div class="card-meta"><h3>Garden of Ash</h3><span class="status">Plan to read</span></div><div class="card-sub">Not yet rated · Romance</div></article>
+   <article class="card" data-title="The Last Gate" data-status="completed" data-genre="fantasy" data-score="9.1" data-updated="2"><div class="cover c5"><span class="vol">COMPLETE</span><em>THE LAST<br>GATE</em></div><div class="card-meta"><h3>The Last Gate</h3><span class="status">Completed</span></div><div class="card-sub"><span class="score">★ 9.1</span> · Fantasy</div></article>
+   <article class="card" data-title="Moonlit Archive" data-status="paused" data-genre="drama" data-score="7.6" data-updated="1"><div class="cover c6"><span class="vol">ON HOLD</span><em>MOONLIT<br>ARCHIVE</em></div><div class="card-meta"><h3>Moonlit Archive</h3><span class="status">On hold</span></div><div class="card-sub"><span class="score">★ 7.6</span> · Drama</div></article>
+  </div>
+  <div class="empty" id="empty-state" hidden>No titles match these filters. Try clearing a filter or changing your search.</div>
+  <p id="feedback" role="status" aria-live="polite">This is a standalone layout preview. No library data is connected.</p>
+ </section>
+</main>
+<script>
+(() => {
+ const root=document.documentElement,cards=document.getElementById('cards'),items=[...cards.querySelectorAll('.card')];
+ const search=document.getElementById('search'),folderButtons=[...document.querySelectorAll('[data-folder]')];
+ const status=document.getElementById('status'),genre=document.getElementById('genre'),score=document.getElementById('score');
+ const count=document.getElementById('result-count'),countLabel=document.getElementById('count'),feedback=document.getElementById('feedback');
+ const emptyState=document.getElementById('empty-state'),savedPanel=document.getElementById('saved-views'),savedList=document.getElementById('saved-view-list'),viewName=document.getElementById('view-name');
+ let folder='all',savedViews=[];
+ function filter(){
+  const q=search.value.trim().toLowerCase(),s=status.value,g=genre.value,min=Number(score.value);
+  let visible=0;
+  for(const card of items){
+   const match=(folder==='all'||card.dataset.status===folder)
+    &&(s==='all'||card.dataset.status===s)
+    &&(g==='all'||card.dataset.genre===g)
+    &&Number(card.dataset.score)>=min
+    &&card.dataset.title.toLowerCase().includes(q);
+   card.hidden=!match;if(match)visible++;
+  }
+  count.textContent='Showing '+visible+' sample '+(visible===1?'title':'titles');
+  countLabel.textContent=visible+' sample titles · '+(folder==='all'?'All folders':folderButtons.find(b=>b.dataset.folder===folder).textContent.trim());
+  emptyState.hidden=visible!==0;
+ }
+ function sortItems(mode){
+  items.sort((a,b)=>mode==='title'?a.dataset.title.localeCompare(b.dataset.title)
+   :mode==='score'?Number(b.dataset.score)-Number(a.dataset.score)
+   :Number(b.dataset.updated)-Number(a.dataset.updated));
+  items.forEach(item=>cards.append(item));
+ }
+ function renderSavedViews(){
+  savedList.replaceChildren();
+  if(!savedViews.length){const note=document.createElement('span');note.className='card-sub';note.textContent='No saved views yet.';savedList.append(note);return;}
+  savedViews.forEach((view,index)=>{
+   const wrap=document.createElement('span');wrap.className='saved-view-item';
+   const open=document.createElement('button');open.type='button';open.textContent=view.name;open.addEventListener('click',()=>{
+    folder=view.folder;search.value=view.query;status.value=view.status;genre.value=view.genre;score.value=view.score;
+    document.getElementById('sort').value=view.sort;sortItems(view.sort);cards.dataset.view=view.layout;
+    document.querySelectorAll('.view-toggle [data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view.layout)));
+    folderButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.folder===folder)));filter();
+    feedback.textContent='Restored saved view: '+view.name;
+   });
+   const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Delete '+view.name);remove.addEventListener('click',()=>{savedViews.splice(index,1);renderSavedViews();});
+   wrap.append(open,remove);savedList.append(wrap);
+  });
+ }
+ search.addEventListener('input',filter);
+ [status,genre,score].forEach(el=>el.addEventListener('change',filter));
+ folderButtons.forEach(button=>button.addEventListener('click',()=>{
+  folder=button.dataset.folder;
+  folderButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  status.value='all';filter();
+ }));
+ document.getElementById('filters-toggle').addEventListener('click',e=>{
+  const panel=document.getElementById('filters'),open=panel.hidden;
+  panel.hidden=!open;e.currentTarget.setAttribute('aria-expanded',String(open));
+  e.currentTarget.textContent=open?'− Hide filters':'＋ Advanced filters';
+ });
+ document.querySelectorAll('.view-toggle [data-view]').forEach(button=>button.addEventListener('click',()=>{
+  const view=button.dataset.view;cards.dataset.view=view;
+  document.querySelectorAll('.view-toggle [data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ }));
+ document.getElementById('sort').addEventListener('change',e=>sortItems(e.target.value));
+ document.getElementById('theme').addEventListener('click',e=>{
+  const light=root.dataset.theme!=='light';root.dataset.theme=light?'light':'dark';
+  e.currentTarget.setAttribute('aria-pressed',String(light));
+  e.currentTarget.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
+  e.currentTarget.textContent=light?'◐':'☼';
+ });
+ document.getElementById('add').addEventListener('click',()=>feedback.textContent='Preview only — adding a title is not connected to your library.');
+ document.getElementById('sync').addEventListener('click',()=>feedback.textContent='Preview only — sync status is not connected to your account.');
+ document.getElementById('save').addEventListener('click',e=>{
+  savedPanel.hidden=!savedPanel.hidden;e.currentTarget.setAttribute('aria-expanded',String(!savedPanel.hidden));
+  if(!savedPanel.hidden)viewName.focus();
+ });
+ document.getElementById('save-view').addEventListener('click',()=>{
+  const name=viewName.value.trim()||'View '+(savedViews.length+1);
+  savedViews.push({name,folder,query:search.value,status:status.value,genre:genre.value,score:score.value,sort:document.getElementById('sort').value,layout:cards.dataset.view});
+  viewName.value='';renderSavedViews();feedback.textContent='Saved “'+name+'” for this preview session.';
+ });
+ document.getElementById('clear-filters').addEventListener('click',()=>{
+  folder='all';search.value='';status.value=genre.value='all';score.value='0';document.getElementById('sort').value='updated';
+  sortItems('updated');cards.dataset.view='grid';
+  document.querySelectorAll('.view-toggle [data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view==='grid')));
+  folderButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.folder==='all')));filter();
+  feedback.textContent='Filters cleared.';
+ });
+ document.addEventListener('keydown',e=>{
+  const target=e.target,typing=target instanceof HTMLElement&&(/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)||target.isContentEditable);
+  if(e.key==='/'&&!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();search.focus();}
+  if(e.key==='Escape'&&target===search&&search.value){search.value='';filter();}
+ });
+})();
+</script>
+</body>
+</html>
