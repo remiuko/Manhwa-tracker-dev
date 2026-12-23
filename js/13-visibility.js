@@ -1,7 +1,7 @@
 /* Manhwa shelf - Show/hide buttons and features */
 /* Visibility settings: show or hide buttons and features. Choices persist per device. */
 window.VIS=(function(){
-const SK='shelf.ui.vis';
+const SK='shelf.dev.ui.vis';
 /* d = hidden by default. h = CSS to hide. w = CSS to force-show (for things the app hides itself). */
 const G=[
 ['Navigation',[
@@ -64,7 +64,7 @@ function apply(){const o=load();let st=document.getElementById('vis_rules');if(!
  /* if the active sort was just hidden, fall back so the list doesn't look stuck */
  try{const m={s_elo:'elo',s_read:'read',s_left:'left',s_title:'title',s_man:'manual'};ALL.forEach(it=>{if(m[it[0]]&&hiddenNow(it,o)&&so===m[it[0]]){so='score';draw()}})}catch(e){}}
 function count(){const o=load();return ALL.filter(it=>hiddenNow(it,o)).length}
-const ORDER_KEY='shelf.ui.vis.order';
+const ORDER_KEY='shelf.dev.ui.vis.order';
 const orderRead=()=>{try{return JSON.parse(localStorage.getItem(ORDER_KEY)||'{}')||{}}catch(e){return{}}};
 const orderWrite=o=>{try{localStorage.setItem(ORDER_KEY,JSON.stringify(o))}catch(e){}};
 const ordered=(gi,items)=>{const saved=orderRead()[String(gi)]||[],map=new Map(items.map(x=>[x[0],x]));return [...saved.filter(k=>map.has(k)).map(k=>map.get(k)),...items.filter(x=>!saved.includes(x[0]))]};
