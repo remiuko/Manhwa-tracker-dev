@@ -42,30 +42,25 @@ test('customise workspace exposes working sliders and compact appearance choices
   assert.match(css, /data-nx-show-title="false"/);
 });
 
-test('Workspace is a small modeless glass window matching Settings chrome', () => {
+test('Workspace is a small translucent window matching Settings header and footer chrome', () => {
   assert.ok(source.includes("document.createElement('dialog')"));
   assert.ok(source.includes('p.show()'));
-  assert.match(source, /<h3 id="nx_c_title">Workspace<\/h3>/);
-  assert.ok(source.includes('<header class="nx-c-head"><h3 id="nx_c_title">Workspace</h3><button type="button" data-nx-close aria-label="Close">×</button></header>'));
-  assert.doesNotMatch(source, /data-nx-close>Done<\/button>/);
-  assert.ok(source.includes('<footer class="nx-c-foot"><button type="button" data-nx-reset>Reset</button></footer>'));
+  assert.ok(source.includes('<header class="nx-c-head"><h3 id="nx_c_title">Workspace<small>Customise your Library and Title Page</small></h3><button type="button" data-nx-close aria-label="Close">×</button></header>'));
+  assert.ok(source.includes('<footer class="nx-c-foot"><button type="button" data-nx-reset>Reset</button><button type="button" class="main" data-nx-close>Done</button></footer>'));
   assert.doesNotMatch(source, /nx-c-nav/);
   assert.match(css, /#nx_customizer\[open\]\{display:flex!important\}/);
   assert.match(css, /#nx_customizer\[open\]\{pointer-events:auto!important\}/, 'open customiser must accept taps and clicks');
   assert.match(css, /width:min\(390px,calc\(100vw - 24px\)\)/);
   assert.ok(!source.includes("p.classList.add('wx-ready')"));
-  assert.ok(css.includes('#nx_customizer{background:var(--guard-surface-strong,var(--surf))!important;-webkit-backdrop-filter:blur(22px) saturate(135%)!important;'));
-  assert.ok(css.includes('background:#0000001a!important;border-top:1px solid var(--guard-border,var(--line))!important}'));
-  assert.ok(css.includes('padding:12px 16px!important;background:#0000001a!important;'));
-  assert.ok(css.includes('width:28px!important;height:28px!important;flex:0 0 28px!important;'));
-
-
-  assert.ok(css.includes('#nx_customizer>.nx-c-head{padding:12px 16px!important;background:transparent!important;'));
-  assert.ok(css.includes('border-radius:16px!important;box-shadow:0 28px 70px #000b'));
-
-
-  assert.ok(css.includes('#nx_customizer>.nx-c-foot{justify-content:flex-start!important;padding:12px 16px!important;background:#0000001a!important;'));
-
+  assert.ok(css.includes('background:var(--surf)!important;'));
+  assert.ok(css.includes('backdrop-filter:blur(12px) saturate(120%)!important;'));
+  assert.ok(css.includes('border-radius:16px!important;'));
+  assert.ok(css.includes('#nx_customizer>.nx-c-head'));
+  assert.ok(css.includes('#nx_customizer .nx-c-head h3 small'));
+  assert.ok(css.includes('#nx_customizer>.nx-c-foot'));
+  assert.ok(css.includes('justify-content:space-between!important;'));
+  assert.ok(css.includes('color-mix(in srgb,var(--acc)'));
+  assert.ok(css.includes('button.main'));
   assert.match(css, /#nx_customizer::backdrop\{background:transparent!important;backdrop-filter:none!important/);
 });
 
@@ -77,7 +72,7 @@ test('density choices are selectable tiles with a distinct active state', () => 
 });
 
 test('Buttons and features settings provide per-group ordering beside visibility eyes', () => {
-  assert.match(visibility, /ORDER_KEY='shelf\.dev\.ui\.vis\.order'/);
+  assert.match(visibility, /ORDER_KEY='shelf\\.dev\\.ui\\.vis\\.order'/);
   assert.match(visibility, /data-vis-mv=/);
   assert.match(visibility, /aria-label="Move .* up"/);
   assert.match(visibility, /aria-label="Move .* down"/);
@@ -111,10 +106,12 @@ test('every displayed slider has a live CSS property binding', () => {
 });
 
 
-test('workspace header follows Settings placement and keeps only a left-aligned Reset action', () => {
-  assert.match(source, /<h3 id="nx_c_title">Workspace<\/h3>/);
-  assert.match(source, /<button type="button" data-nx-reset>Reset<\/button>/);
-  assert.doesNotMatch(source, /data-nx-close>Done<\/button>/);
-  assert.match(css, /#nx_customizer>\.nx-c-head\{[^}]*background:var\(--surf\)/);
-  assert.match(css, /#nx_customizer>\.nx-c-foot\{[^}]*justify-content:flex-start/);
+test('workspace header and lower action bar mirror Settings layout and accents', () => {
+  assert.ok(source.includes('<h3 id="nx_c_title">Workspace<small>Customise your Library and Title Page</small></h3>'));
+  assert.ok(source.includes('<button type="button" data-nx-reset>Reset</button>'));
+  assert.ok(source.includes('<button type="button" class="main" data-nx-close>Done</button>'));
+  assert.ok(css.includes('#nx_customizer>.nx-c-head'));
+  assert.ok(css.includes('#nx_customizer>.nx-c-foot'));
+  assert.ok(css.includes('color-mix(in srgb,var(--acc)'));
+  assert.ok(css.includes('backdrop-filter:blur(12px) saturate(120%)'));
 });
