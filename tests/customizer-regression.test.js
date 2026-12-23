@@ -16,7 +16,7 @@ test('global Workspace customisation entry point is available from every app pag
 });
 
 test('Workspace preferences persist and update the live library layout', () => {
-  for (const token of ['shelf.customizer.v1', 'nxSave', 'nxApply', '--nx-content-width', '--nx-card-min', '--nx-card-gap', '--nx-radius', '--nx-font-scale', '--nx-nav-font', '--nx-cover-ratio', 'nxCoverFit', 'nxDensity'])
+  for (const token of ['shelf.dev.customizer.v1', 'nxSave', 'nxApply', '--nx-content-width', '--nx-card-min', '--nx-card-gap', '--nx-radius', '--nx-font-scale', '--nx-nav-font', '--nx-cover-ratio', 'nxCoverFit', 'nxDensity'])
     assert.ok(js.includes(token), 'missing Workspace behaviour: ' + token);
   assert.match(css, /var\(--nx-grid-template/);
 });
