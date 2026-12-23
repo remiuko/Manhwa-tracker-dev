@@ -1,5 +1,5 @@
 /* Manhwa shelf - Seed data, helpers, fuzzy search, sorting, drag-to-reorder, sparklines */
-const SEED=[],KEY='manhwaShelf.v1',FIELDS=['zoom','fit','pos','gallery','added','updated','readAt','cover','title','genre','status','rel','read','total','latest','al','characters','art','story','world','notes','reviews','reviewDraft','doneAt','desc','unfollow','bm','kind','mal','link'],
+const SEED=[],KEY='manhwaShelf.dev.v1',FIELDS=['zoom','fit','pos','gallery','added','updated','readAt','cover','title','genre','status','rel','read','total','latest','al','characters','art','story','world','notes','reviews','reviewDraft','doneAt','desc','unfollow','bm','kind','mal','link'],
   ST=['Reading','Backlog','Completed','Dropped'],CATS=['characters','art','story','world'],RELS=['Ongoing','Hiatus','Completed','Cancelled'],RC={ Ongoing: '#22C55E',Hiatus: '#64748B',Completed: '#94A3B8',Cancelled: '#EF4444' },TABS=['Reading','Backlog','Completed','Dropped'],L=s => s,GS=m => String(m.genre||'').split(',').map(t => t.trim()).filter(Boolean),$=s => document.querySelector(s);
 
 let covers={},covRef=null,pic=null,list=SEED,canSave=true,editing=null;
