@@ -223,7 +223,7 @@
   }
 
 
-  const NX_KEY='shelf.customizer.v1';
+  const NX_KEY='shelf.dev.customizer.v1';
   const NX_DEFAULT={width:1180,card:160,gap:14,rowGap:24,density:'comfortable',radius:8,font:100,pageGap:18,coverZoom:100,coverBrightness:100,coverSaturation:100,coverContrast:100,coverPosition:50,border:35,shadow:55,navScale:100,titleScale:100,titleLines:2,titleWeight:600,titleSpacing:0,titleLineHeight:125,hoverLift:4,coverFit:'cover',coverRatio:'hybrid',showBadges:true,showChapters:true,showTitle:true,pageWidth:1180,pageAside:300,pageColumnGap:16,pageCoverWidth:112,pageSectionGap:12,pageLayout:'columns'};
   const NX_LIBRARY_KEYS=['width','card','gap','rowGap','density','radius','font','pageGap','coverZoom','coverBrightness','coverSaturation','coverContrast','coverPosition','border','shadow','navScale','titleScale','titleLines','titleWeight','titleSpacing','titleLineHeight','hoverLift','coverFit','coverRatio','showBadges','showChapters','showTitle'];
   const NX_PAGE_KEYS=['pageWidth','pageAside','pageColumnGap','pageCoverWidth','pageSectionGap','pageLayout'];
