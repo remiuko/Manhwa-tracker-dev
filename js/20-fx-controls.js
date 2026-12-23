@@ -9,7 +9,7 @@ const FX=(() => {
   let vals={}; try { vals=JSON.parse(rd(KEY,'{}'))||{} } catch(_) { vals={} }
   const tpl=() => (typeof SCP!=='undefined'&&SCP.tpl)||3;
   const cur=() => Object.assign({},DEF,vals[tpl()]||{});
-  const reduced=() => !!(mq&&mq.matches),animOn=() => { const v=rd('shelf.ui.anim',null); return v==='on'||(v===null&&!reduced()) };  /* an explicit choice wins over the device's Reduce Motion; with no choice, Reduce Motion keeps it still */
+  const reduced=() => !!(mq&&mq.matches),animOn=() => { const v=rd('shelf.dev.ui.anim',null); return v==='on'||(v===null&&!reduced()) };  /* an explicit choice wins over the device's Reduce Motion; with no choice, Reduce Motion keeps it still */
   const save=() => { try { localStorage.setItem(KEY,JSON.stringify(vals)) } catch(_) { } };
 
   /* ---- CSS side: dim, intensity filter, drift speed, animate on/off ---- */
@@ -301,7 +301,7 @@ void main(){
     $('fx_s_v').textContent=(v.s/50).toFixed(1)+'×'; $('fx_i_v').textContent=v.i+'%'; $('fx_d_v').textContent=v.d+'%';
     const on=animOn(),b=$('fx_anim');
     b.setAttribute('aria-pressed',String(on)); b.textContent=on? 'Animated':'Still';
-    $('fx_n').textContent=on? '':(reduced()&&rd('shelf.ui.anim',null)===null? 'Reduce Motion is on for this device, so effects stay still. Tap Still above to switch to Animated.':'Speed shows once Animate is on (here or in Settings).')
+    $('fx_n').textContent=on? '':(reduced()&&rd('shelf.dev.ui.anim',null)===null? 'Reduce Motion is on for this device, so effects stay still. Tap Still above to switch to Animated.':'Speed shows once Animate is on (here or in Settings).')
   }
   function build() {
     const sw=document.getElementById('sc_sw'); if(!sw||document.getElementById('fx_panel')) return;
@@ -317,7 +317,7 @@ void main(){
     d.addEventListener('click',e => {
       const b=e.target.closest('button'); if(!b) return;
       if(b.id==='fx_reset') { delete vals[tpl()]; save(); sync() }
-      if(b.id==='fx_anim') { try { localStorage.setItem('shelf.ui.anim',animOn()? 'off':'on') } catch(_) { } sync() }
+      if(b.id==='fx_anim') { try { localStorage.setItem('shelf.dev.ui.anim',animOn()? 'off':'on') } catch(_) { } sync() }
     })
   }
   function sync() { build(); applyCss(); label(); useSky() }
