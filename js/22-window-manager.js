@@ -7,7 +7,7 @@
   const SKIP = new Set(['lb', 'sc_view']);           /* full-screen image viewers keep their own gestures */
   const PANELS = '.scsb,#more,[data-window-panel]';
   const IA = 'button,input,select,textarea,a,summary,label,[contenteditable],[role="button"],[role="slider"],.wmx-rz';
-  const KEY = 'shelf_wmx';
+  const KEY = 'shelf_dev_wmx';
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch (_) { saved = {} }
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)) } catch (_) {} };
