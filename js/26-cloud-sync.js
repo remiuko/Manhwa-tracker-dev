@@ -1,5 +1,17 @@
 /* Shelf cloud sync (Supabase). Local-first: IndexedDB stays the app's store. Syncs titles and covers. */
 (() => {
+  /* The GitHub Pages development copy is intentionally local-only. It must never
+     read or write the production Supabase project used by the primary website. */
+  if(typeof location!=='undefined'&&location.pathname.startsWith('/Manhwa-tracker-dev/')) {
+    window.cloudPanel=el=>{
+      const host=document.createElement('section');
+      host.id='cl_box';
+      host.innerHTML='<h3>Cloud sync disabled on development</h3><p>This isolated development copy uses separate local browser storage. Cloud sync is intentionally disabled here to protect the primary library.</p>';
+      el.appendChild(host);
+    };
+    window.restoreCloudTitle=async()=>{throw new Error('Cloud restore is disabled on the isolated development site.')};
+    return;
+  }
   const URL_='https://puryxaeqlbyetblezbir.supabase.co',PUB='sb_publishable_CzMcFAo-DSJ7G0i6uWspxQ_sTj6HdvX';
   const LIB='data/users/me/shelf',COV=LIB+'/covers/',SES='shelf.cloud.session',META='shelf.cloud.meta',ADOPT='shelf.cloud.adopt.pending';
   const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}};
