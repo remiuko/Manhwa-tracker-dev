@@ -92,7 +92,7 @@ void main(){
     try {
       if(typeof SCP==='undefined'||SCP.tpl!==5) return off();
       let T=SCP.tok;
-      if(!T) { try { const q=JSON.parse(localStorage.getItem('shelf.sc.last')); if(q&&q.primary) T=scTokens(q) } catch(_) { } }
+      if(!T) { try { const q=JSON.parse(localStorage.getItem('shelf.dev.sc.last')); if(q&&q.primary) T=scTokens(q) } catch(_) { } }
       if(!T) return off();
       const u=await bake(T);
       if(my!==seq) return;
