@@ -89,7 +89,7 @@ F.addEventListener('change',e => {
 F.addEventListener('click',async e => {
   const q=e.target.closest('[data-cq]');
   if(q) {
-    try { localStorage.setItem('manhwaShelf.cq',q.dataset.cq) } catch(_) {}
+    try { localStorage.setItem('manhwaShelf.dev.cq',q.dataset.cq) } catch(_) {}
     F.querySelectorAll('[data-cq]').forEach(b => b.setAttribute('aria-pressed',String(b===q)));
     return
   }
