@@ -30,6 +30,8 @@ jobs:
         run: node --test tests/workspace-control-interactions.test.js tests/notion-editor-customisation.test.js tests/customizer-regression.test.js tests/window-manager-regression.test.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Prepare static site
         run: |
           mkdir -p _site
