@@ -77,7 +77,7 @@ test('density choices are selectable tiles with a distinct active state', () => 
 });
 
 test('Buttons and features settings provide per-group ordering beside visibility eyes', () => {
-  assert.match(visibility, /ORDER_KEY='shelf\\.dev\\.ui\\.vis\\.order'/);
+  assert.match(visibility, /ORDER_KEY='shelf\.dev\.ui\.vis\.order'/);
   assert.match(visibility, /data-vis-mv=/);
   assert.match(visibility, /aria-label="Move .* up"/);
   assert.match(visibility, /aria-label="Move .* down"/);
