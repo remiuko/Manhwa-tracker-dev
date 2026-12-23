@@ -2,7 +2,7 @@
    Bump VER whenever you change SHELL or LIBS, or ANY file other than index.html
    (that now includes everything in css/ and js/). Add every new css/js file to SHELL. */
 
-const VER='shelf-v39';
+const VER='shelf-dev-v1';
 
 const SHELL=[
   './','./index.html','./manifest.json','./IMG_0708.png','./IMG_0709.png','./IMG_0710.png',
@@ -77,7 +77,7 @@ self.addEventListener('install',e => {
 /** Deletes caches from older versions and takes control of open pages. */
 self.addEventListener('activate',e => {
   e.waitUntil((async () => {
-    for(const k of await caches.keys()) if(k.startsWith('shelf-')&&k!==VER) await caches.delete(k);
+    for(const k of await caches.keys()) if(k.startsWith('shelf-dev-')&&k!==VER) await caches.delete(k);
     await self.clients.claim();
   })());
 });
