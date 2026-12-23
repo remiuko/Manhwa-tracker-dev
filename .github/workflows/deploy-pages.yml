@@ -20,6 +20,16 @@ jobs:
     steps:
       - name: Check out development repository
         uses: actions/checkout@v4
+      - name: Set up Node.js for focused regression checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check application scripts
+        run: node --check js/23-notion-editor.js && node --check js/14-studio-trackers.js && node --check js/26-cloud-sync.js
+      - name: Run focused UI regression tests
+        run: node --test tests/workspace-control-interactions.test.js tests/notion-editor-customisation.test.js tests/customizer-regression.test.js tests/window-manager-regression.test.js
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
       - name: Prepare static site
         run: |
           mkdir -p _site
