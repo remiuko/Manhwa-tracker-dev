@@ -662,8 +662,8 @@ function scFull() {
 
 const scLs=(k,v) => {
   try {
-    if(v===undefined) return localStorage.getItem('shelf.'+k);
-    localStorage.setItem('shelf.'+k,v)
+    if(v===undefined) return localStorage.getItem('shelf.dev.'+k);
+    localStorage.setItem('shelf.dev.'+k,v)
   } catch(e) {
     return null
   }
