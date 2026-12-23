@@ -37,8 +37,8 @@ html.pgm .lnk{color:var(--acc)}
   document.head.append(css,sty);
   document.body.prepend(L);
   /* retire the old fixed sunset page background: anyone who had it selected goes back to theme colours */
-  try { if(localStorage.getItem('shelf.ui.match')==='fs') localStorage.setItem('shelf.ui.match','off') } catch(_) { }
-  const mode=() => { try { return localStorage.getItem('shelf.ui.match')||'off' } catch(_) { return 'off' } },
+  try { if(localStorage.getItem('shelf.dev.ui.match')==='fs') localStorage.setItem('shelf.dev.ui.match','off') } catch(_) { }
+  const mode=() => { try { return localStorage.getItem('shelf.dev.ui.match')||'off' } catch(_) { return 'off' } },
     on=() => mode()==='on';
   const tokens=() => {
     if(typeof SCP!=='undefined'&&SCP.tok) return SCP.tok;
