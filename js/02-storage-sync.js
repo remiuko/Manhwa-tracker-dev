@@ -305,7 +305,7 @@ function invalidateThumbnails(k) {
     task.then(() => { if(thInvalidations.get(k)===task) thInvalidations.delete(k) });
   }
 }
-const thSize=() => { try { return localStorage.getItem('shelf.ui.q')==='600'? 600:900 } catch(e) { return 900 } };
+const thSize=() => { try { return localStorage.getItem('shelf.dev.ui.q')==='600'? 600:900 } catch(e) { return 900 } };
 let thBusy=false;
 function thumb(m) {
   const t=covers[m.cover+'_th'+thSize()];
