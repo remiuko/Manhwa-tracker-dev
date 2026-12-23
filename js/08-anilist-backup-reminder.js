@@ -80,7 +80,7 @@ bk.onclick=e => {
 $('#xj').addEventListener('click',() => { p('last',Date.now()); p('chg',0); p('snz',0); bk.hidden=true });
 setTimeout(show,1500);
 /* ---- smart collections: saved filter combinations shown as chips ---- */
-const sk='shelf.ui.smart',sl=() => { try { return JSON.parse(localStorage.getItem(sk)||'[]') } catch(_) { return [] } },ss=a => { try { localStorage.setItem(sk,JSON.stringify(a)) } catch(_) { } };
+const sk='shelf.dev.ui.smart',sl=() => { try { return JSON.parse(localStorage.getItem(sk)||'[]') } catch(_) { return [] } },ss=a => { try { localStorage.setItem(sk,JSON.stringify(a)) } catch(_) { } };
 const cur=() => ({ tab,rated,onlyNew,so,min: $('#min').value,g: $('#fg').value,nc: $('#nc').checked,q: $('#q').value.trim() });
 const same=(a,b) => ['tab','rated','onlyNew','so','min','g','nc','q'].every(k => (a[k]||false)===(b[k]||false));
 const svb=$('#sv');
